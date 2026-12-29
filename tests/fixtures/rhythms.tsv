@@ -1,0 +1,67 @@
+ROCK	01	Standard	0
+ROCK	02	Swing Rock	1
+ROCK	03	Power Beat	2
+ROCK	04	Smooth	3
+ROCK	05	Mega Drive	4
+ROCK	06	Hard Rock	5
+ROCK	07	Boogie	6
+CTRY	01	Walk Line	7
+CTRY	02	Blue Grass	8
+CTRY	03	Country	9
+CTRY	04	Waltz	10
+CTRY	05	Train	11
+CTRY	06	Ctry Rock	12
+CTRY	07	Slowly	13
+BLUES	01	Slow Blues	14
+BLUES	02	Chicago	15
+BLUES	03	R&B	16
+BLUES	04	Blues Rock	17
+BLUES	05	Road Train	18
+BLUES	06	Shuffle	19
+METAL	01	2X Bass	20
+METAL	02	Close Beat	21
+METAL	03	Heavy Bass	22
+METAL	04	Fast	23
+METAL	05	Holy Case	24
+METAL	06	Open Hat	25
+METAL	07	Epic	26
+FUNK	01	Bouns	27
+FUNK	02	East Coast	28
+FUNK	03	New Mann	29
+FUNK	04	R&B Funk	30
+FUNK	05	80 Funk	31
+FUNK	06	Soul	32
+FUNK	07	Uncle Jam	33
+JAZZ	01	Blues Jazz	34
+JAZZ	02	Classic 1	35
+JAZZ	03	Classic 2	36
+JAZZ	04	Easy Jazz	37
+JAZZ	05	Fast	38
+JAZZ	06	Walking	39
+JAZZ	07	Smooth	40
+BALD	01	Bluesy	41
+BALD	02	Grooves	42
+BALD	03	Bald Rock	43
+BALD	04	Slow Rock	44
+BALD	05	Tutorial	45
+BALD	06	R&B Bald	46
+BALD	07	Gospel	47
+POP	01	Beach Side	48
+POP	02	Big City	49
+POP	03	Funky Pop	50
+POP	04	Modern	51
+POP	05	School Pop	52
+POP	06	Motown	53
+POP	07	Resistor	54
+REGGAE	01	Sherriff	55
+REGGAE	02	Santeria	56
+REGGAE	03	Reggae 3	57
+REGGAE	04	Reggae 4	58
+REGGAE	05	Reggae 5	59
+REGGAE	06	Reggae 6	60
+REGGAE	07	Reggae 7	61
+ELEC	01	Elec 1	62
+ELEC	02	Elec 2	63
+ELEC	03	Elec 3	64
+ELEC	04	ELEC-EDM	65
+ELEC	05	ELEC-TECH	66

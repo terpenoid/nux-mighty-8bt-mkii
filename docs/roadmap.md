@@ -1,0 +1,242 @@
+# Roadmap
+
+Phase 3.11 remains **IN PROGRESS**.
+
+- 3.11.1 Project Audit & Product Separation — **COMPLETE**
+- 3.11.2 Local Archival & Recovery Verification — **COMPLETE**
+- 3.11.3 Clean Product Migration & Repository Preparation — **COMPLETE**. The owner accepted the editor in Demo mode. Local production cutover and offline regression passed.
+- 3.11.4 Expanded packaging validation — **PLANNED**
+
+Before release review SAVE-01 and SAVE-02 together. Trace USB authorization from GUI backup verification to worker submission and evaluate enforcing verified copy identity and single use at the worker boundary.
+
+## Phase map
+
+| Phase | Direction | Status or reference |
+|---|---|---|
+| 3.2 | Model Switching Policy | Desktop policy |
+| 3.3 | Preset Management | Preset Manager and Save |
+| 3.4 | Tuner | Tuner evidence and limitations |
+| 3.5 | Drum Machine | **COMPLETE** · 3.5.0–3.5.7 results, closed in 3.5.8 |
+| 3.5 | Looper | **PLANNED** · independent research and UI |
+| 3.6 | Global Audio Settings | Future scope includes microphone, Bluetooth audio, USB Audio and routing |
+| 3.7 | IR Frequency Response | Determine the source of the response and how IR controls affect it |
+| 3.8 | Live Spectrum Analyzer | Assess an independent audio measurement path |
+| 3.9 | UX & Visual Polish | **COMPLETE** · Closure and desktop backlog |
+| 3.10 | Bluetooth Discovery & Transport Research | **COMPLETE** · Linux MIDI acceptance · Linux discovery evidence |
+| 3.11 | Release Preparation & GitHub Integration | **IN PROGRESS** · Next priority |
+| 4.0 | Performance Mode | Future direction |
+| 5.0 | Hardware Foot Controller | Future direction |
+
+## Phase 3.11 Release Preparation and GitHub Integration
+
+**IN PROGRESS** · Next priority after Phase 3.10. Prepare a stable release
+that other users can install while keeping the owner's daily workflow
+on the latest development checkout.
+
+- **Code and documentation.** Audit the architecture, production code,
+  dependencies and documentation. Update the README and
+  changelog. Review versioning and release scope.
+  `v0.2.0` is a provisional candidate pending owner approval.
+- **Installation and packaging.** Check standard Python packaging, build
+  a wheel and test a clean install. Launch outside the checkout without
+  local research files, captures or settings. Document how another user
+  can install and start the application.
+- **KDE integration.** Provide an application icon and a menu entry that
+  launches the current working repository through its project environment.
+  The owner can continue developing and using it without installing each
+  release. Evaluate an optional AppImage generation tool. Regular AppImage
+  builds and `.deb` packaging are lower priorities.
+- **Repository and distribution.** Before any upload, audit tracked files
+  and Git history for private data. Check third-party provenance, licenses
+  and redistribution rights. Keep private evidence outside the product. Prepare for GitHub hosting
+  and sharing with other users. Once approved, configure and verify a
+  remote backup of the Git repository.
+
+Repository creation, private or public visibility, licensing decisions,
+pushing to a remote and creating a release tag each require separate
+owner approval during Phase 3.11. The future feature directions
+have no assigned phase numbers or agreed order.
+
+## Looper
+
+Start by establishing the native protocol and what state the amp can report.
+Investigate record, playback, overdub, undo and clear individually. For each
+action determine how to confirm the resulting state and detect conflicts.
+Establish storage limits and persistence across connections and power cycles.
+All of these capabilities are unconfirmed.
+
+Explore an independent `LooperState` and a separate non-modal window.
+Interaction with Drum Machine is optional and depends on evidence that the
+two functions can coexist. Drum commands confer no Looper permissions.
+
+## Bluetooth backlog
+
+- **Resolve an uncertain Save in the GUI.** After `partial_unknown` or a
+  restart, show the pending slot, expected LIVE and backup path. Verify the
+  device and read the addressed stored preset and full bank in a fresh,
+  stable session. Compare the target with both the backup and intended LIVE
+  and check the other six slots. Show whether the intended bank matches,
+  the original bank remains, or the evidence is inconclusive. Offer explicit
+  archival of a resolved reservation, keeping the backup and audit history.
+  Incomplete, conflicting or foreign evidence must leave Save blocked.
+  Verification and resolution must issue no writes, retries or rollback.
+  The current procedure is manual.
+- **Connection reliability.** Retain the unexplained BlueZ connection
+  aborts and the two initial parameter-session failures
+  for investigation. Distinguish discovery, connection, MIDI readiness,
+  initial LIVE timeout and cleanup in available logs. Keep the
+  verified idle recovery separate
+  from loss during active tuning, which has offline coverage only.
+- **Deferred research.** Android traffic capture and analysis still require
+  usable evidence. Protocol reconstruction remains partial (3.10.4).
+  New protocol experiments require separate approval.
+
+## Desktop backlog
+
+Optional follow-up after Phase 3.9 closure
+
+- Review visual consistency across all windows, text at playing distance,
+  contrast, non-color cues and assistive technology support.
+- Walk every workflow using only the keyboard, including Tab order, focus
+  visibility and return from dialogs and between non-modal windows.
+- Check real monitors at different DPI, intermediate and higher scales,
+  larger fonts and moves between mixed-scale displays in KDE.
+- Revisit manager activation if operator feedback shows confusion with
+  editor navigation or accidental loss of unsaved edits.
+
+## Delay research
+
+Editor EQ and tempo evidence and the
+physical checks
+show that Drum Tempo can change while guitar payload offsets 86–87 stay
+unchanged. The meaning of the guitar bytes remains unknown.
+
+- Determine the semantics of SysEx `7E 02 03 02`. Only the
+  drum context
+  `7E 02 19 02` has the confirmed Smart Tap interpretation.
+- Test the hypothesis that offsets 86–87 encode guitar or preset-specific tempo.
+- Investigate whether a DRUM S-TAP long press interacts with DLY.
+- Characterize the physical Delay Time and Repeat controls.
+- Establish Delay Time units and the resolution available for precise adjustment.
+- Assess possible tempo synchronization only if those findings support it.
+
+## Tempo Trainer — Interrupted Training Session Recovery
+
+Backlog only. Explore a client-side checkpoint containing the training
+configuration, last confirmed BPM, elapsed and remaining time and current
+step. Show **Interrupted** on connection loss. After reconnecting, read
+the actual Drum Machine state and check compatibility with the checkpoint.
+Offer **Resume training**, **Restart** or **Discard**. Require an explicit
+choice and a newly authorized workflow for the current Session. Never
+resume automatically or replay previous MIDI commands.
+
+Design questions include rhythm or BPM changes while offline, amplifier
+power cycles, changed Drum Machine state, interruption duration, Linear
+and Step modes, repeated interruptions and how to handle the start and
+completion of training.
+
+## Optional Trainer extensions
+
+The completed first version uses elapsed time. Future
+options include pyramid progression, interval training, custom sequences and
+saved training profiles. Beat/bar-aware progression would require a reliable
+timing source and evidence of pattern alignment.
+
+## Future feature directions
+
+These proposals leave the existing roadmap and backlog priorities unchanged.
+
+### Preset Restore & Library
+
+Extend Preset Manager with a local library,
+import and export, names, descriptions, categories, tags and other
+metadata. Let users preview and compare presets before choosing a target.
+
+Research restoring a single preset from a saved file, moving a preset
+between slots and Save As. Determine support separately for USB and
+Bluetooth. A future write workflow must require a verified backup,
+explicit target confirmation and independent readback. Physical Restore
+and Save As remain unimplemented and unverified. Keep resolution of an
+uncertain Bluetooth Save read-only on the device.
+
+### Factory Preset Reset
+
+**Owner-reported UI observation.** The owner found a factory preset reset
+control in the official NUX desktop application. The protocol and scope
+are unknown.
+
+Determine whether the operation affects one preset or the entire bank,
+where factory defaults come from and how it differs from a full device
+factory reset. Investigate preview, explicit confirmation and USB and
+Bluetooth compatibility. Require a verified backup before any future
+reset. This research proposal authorizes no reset.
+
+### Active Preset Selection
+
+**Owner-reported UI observation.** The official desktop application lets
+the owner choose which slots participate in the amplifier's physical
+button cycle. For example, the button could cycle through three of seven
+slots. Skipping a slot does not establish that its settings are erased.
+
+Investigate how to read and change the set over USB and Bluetooth. A
+bitmask is one hypothesis. The wire format is unknown. Determine the
+minimum number of included slots, what happens when the current slot is
+excluded, which Program Change events physical switching produces and
+whether the selection survives a power cycle. Explore integration with
+Preset Manager and Performance Mode.
+
+### Tone Assistant
+
+Help players, especially beginners, describe a desired sound by character,
+genre, artist or song. Explain what each model does, how its controls
+affect the sound and why a suggested change might help. Recommend effects,
+amp and IR combinations and a signal chain. Include common setup examples
+and troubleshooting for unwanted sounds such as harsh highs or muddy bass.
+
+Use the proposed effects, amplifier and cabinet reference database
+to support explanations. Provider choice and the need for online services
+remain open.
+
+### AI Preset Generator
+
+Explore turning a Tone Assistant recommendation into
+a declarative preset recipe. An initial workflow could use an ordinary
+chat with ChatGPT, Codex or another compatible tool and local file import
+without a direct API integration.
+
+1. Generate a current model catalog and structured capability description
+   from the application's NUX Mighty 8BT MKII data. Include model-specific
+   parameters, ranges, named choices and write restrictions.
+2. Combine the player's natural-language request with a guitar tone
+   expert prompt and the capability description. Ask for an explanation
+   and a structured settings file with the proposed models and values.
+3. Import the recipe into Preset Manager. Validate every model and
+   parameter against the current catalog and show a human-readable
+   preview of changes. Reject unsupported settings before application.
+4. Let the user explicitly audition the changes in LIVE. Production
+   codecs construct valid device state and the editor verifies readback.
+   The external tool needs no device access. Recipes exclude raw MIDI,
+   SysEx and unknown payload bytes.
+5. Keep flash persistence a separate explicit user action through
+   Protected Save for the
+   confirmed active slot.
+
+## Other ideas
+
+These options have no assigned phase or approved architecture.
+
+- A possible Android client.
+- A reference database for effects, amplifiers and cabinets.
+
+## Engineering backlog
+
+After release, separate desktop window coordination from presentation, split Session scheduling from command handlers, isolate Bluetooth IPC from transactions, clarify GUI policy and preset coordination and strengthen catalog schema typing. Preserve serialization and lifecycle tests throughout.
+Include accessibility, keyboard navigation and mixed-DPI in desktop review. Track Bluetooth Connection Reliability and Unresolved Bluetooth Save Recovery independently.
+
+## Internationalization & Localization (i18n/l10n) — BACKLOG
+
+Design for any number of languages. Explore Qt translation resources and QTranslator, translatable UI strings, diagnostics and user messages, English as the base, system locale detection, manual choice, fallback, plural forms and locale-aware formatting. Define a community translation workflow. Ukrainian could be an early addition.
+
+## Cross-platform Support — macOS & Windows — BACKLOG
+
+Linux remains the sole supported platform. Assess Python core portability, independent codecs, USB MIDI backends, Bluetooth MIDI APIs, USB Audio capture, device discovery, settings and state paths, desktop integration, packaging, installation and multi-OS automated tests. Preserve all device safety guarantees.

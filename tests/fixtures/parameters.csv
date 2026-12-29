@@ -1,0 +1,342 @@
+block,model,parameter,write_key,type,USB mapping,CC decimal,offset,raw domain,offline Bluetooth
+gate,Noise Gate,gate.sens,gate.sens,numeric,VERIFIED,43,49,0..100,supported
+gate,Noise Gate,gate.decay,gate.decay,numeric,VERIFIED,44,50,0..100,supported
+efx,Distortion+,efx.output,efx.output,numeric,VERIFIED,17,20,0..100,supported
+efx,Distortion+,efx.sensitivity,efx.sensitivity,numeric,VERIFIED,18,21,0..100,supported
+efx,RC Boost,efx.gain,efx.gain,numeric,VERIFIED,17,20,0..100,supported
+efx,RC Boost,efx.volume_12,efx.volume_12,numeric,VERIFIED,18,21,0..100,supported
+efx,RC Boost,efx.bass,efx.bass,numeric,VERIFIED,19,22,0..100,supported
+efx,RC Boost,efx.treble,efx.treble,numeric,VERIFIED,20,23,0..100,supported
+efx,AC Boost,efx.gain,efx.gain,numeric,SHARED_SCHEMA,17,20,0..100,supported
+efx,AC Boost,efx.volume_12,efx.volume_12,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,AC Boost,efx.bass,efx.bass,numeric,SHARED_SCHEMA,19,22,0..100,supported
+efx,AC Boost,efx.treble,efx.treble,numeric,SHARED_SCHEMA,20,23,0..100,supported
+efx,Dist One,efx.level_11,efx.level_11,numeric,VERIFIED,17,20,0..100,supported
+efx,Dist One,efx.tone_12,efx.tone_12,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,Dist One,efx.drive_13,efx.drive_13,numeric,VERIFIED,19,22,0..100,supported
+efx,T Screamer,efx.drive_11,efx.drive_11,numeric,VERIFIED,17,20,0..100,supported
+efx,T Screamer,efx.tone_12,efx.tone_12,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,T Screamer,efx.level_13,efx.level_13,numeric,VERIFIED,19,22,0..100,supported
+efx,Blues Drv,efx.level_11,efx.level_11,numeric,SHARED_SCHEMA,17,20,0..100,supported
+efx,Blues Drv,efx.tone_12,efx.tone_12,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,Blues Drv,efx.gain_13,efx.gain_13,numeric,VERIFIED,19,22,0..100,supported
+efx,Morning Drv,efx.volume,efx.volume,numeric,VERIFIED,17,20,0..100,supported
+efx,Morning Drv,efx.drive,efx.drive,numeric,VERIFIED,18,21,0..100,supported
+efx,Morning Drv,efx.tone,efx.tone,numeric,VERIFIED,19,22,0..100,supported
+efx,Eat Dist,efx.distortion,efx.distortion,numeric,VERIFIED,17,20,0..100,supported
+efx,Eat Dist,efx.filter,efx.filter,numeric,VERIFIED,18,21,0..100,supported
+efx,Eat Dist,efx.volume_13,efx.volume_13,numeric,VERIFIED,19,22,0..100,supported
+efx,Red Dirt,efx.drive_11,efx.drive_11,numeric,SHARED_SCHEMA,17,20,0..100,supported
+efx,Red Dirt,efx.tone_12,efx.tone_12,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,Red Dirt,efx.level_13,efx.level_13,numeric,SHARED_SCHEMA,19,22,0..100,supported
+efx,Crunch,efx.volume,efx.volume,numeric,SHARED_SCHEMA,17,20,0..100,supported
+efx,Crunch,efx.tone_12,efx.tone_12,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,Crunch,efx.gain_13,efx.gain_13,numeric,SHARED_SCHEMA,19,22,0..100,supported
+efx,Muff Fuzz,efx.volume,efx.volume,numeric,SHARED_SCHEMA,17,20,0..100,supported
+efx,Muff Fuzz,efx.tone_12,efx.tone_12,numeric,VERIFIED,18,21,0..100,supported
+efx,Muff Fuzz,efx.sustain,efx.sustain,numeric,VERIFIED,19,22,0..100,supported
+efx,Katana,efx.boost,efx.boost,boolean,VERIFIED,17,20,0=Off | 1=On,supported
+efx,Katana,efx.volume_12,efx.volume_12,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,ST Singer,efx.volume,efx.volume,numeric,SHARED_SCHEMA,17,20,0..100,supported
+efx,ST Singer,efx.gain_12,efx.gain_12,numeric,VERIFIED,18,21,0..100,supported
+efx,ST Singer,efx.filter_13,efx.filter_13,numeric,VERIFIED,19,22,0..100,supported
+efx,Rose Comp,efx.sustain_11,efx.sustain_11,numeric,VERIFIED,17,20,0..100,supported
+efx,Rose Comp,efx.level,efx.level,numeric,VERIFIED,18,21,0..100,supported
+efx,K Comp,efx.sustain_11,efx.sustain_11,numeric,SHARED_SCHEMA,17,20,0..100,supported
+efx,K Comp,efx.level,efx.level,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,K Comp,efx.clipping,efx.clipping,numeric,VERIFIED,19,22,0..100,supported
+efx,Touch Wah,efx.type,efx.type,enum,VERIFIED,17,20,0=CRY | 1=VX | 2=FULL | 3=TALK,supported
+efx,Touch Wah,efx.wow,efx.wow,numeric,VERIFIED,18,21,0..100,supported
+efx,Touch Wah,efx.sense,efx.sense,numeric,VERIFIED,19,22,0..100,supported
+efx,Tremolo,efx.rate,efx.rate,numeric,VERIFIED,17,20,0..100,supported
+efx,Tremolo,efx.depth,efx.depth,numeric,VERIFIED,18,21,0..100,supported
+efx,U-Vibe,efx.rate,efx.rate,numeric,SHARED_SCHEMA,17,20,0..100,supported
+efx,U-Vibe,efx.depth,efx.depth,numeric,SHARED_SCHEMA,18,21,0..100,supported
+efx,U-Vibe,efx.mode,efx.mode,enum,VERIFIED,19,22,0=Chorus | 1=Vibrato,supported
+efx,PH 100,efx.intensity,efx.intensity,numeric,VERIFIED,17,20,0..100,supported
+efx,PH 100,efx.rate_12,efx.rate_12,numeric,VERIFIED,18,21,0..100,supported
+amp,Jazz Clean,amp.gain,gain,numeric,VERIFIED,23,27,0..100,supported
+amp,Jazz Clean,amp.master,level,numeric,VERIFIED,24,28,0..100,supported
+amp,Jazz Clean,amp.bass,amp.bass,numeric,VERIFIED,25,29,0..100,supported
+amp,Jazz Clean,amp.middle,amp.middle,numeric,VERIFIED,26,30,0..100,supported
+amp,Jazz Clean,amp.treble,tone,numeric,VERIFIED,27,31,0..100,supported
+amp,Jazz Clean,amp.bright,amp.bright,boolean,VERIFIED,28,32,0=Off | 1=On,supported
+amp,Deluxe Rvb,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Deluxe Rvb,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Deluxe Rvb,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Deluxe Rvb,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Deluxe Rvb,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Bass Mate,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Bass Mate,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Bass Mate,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Bass Mate,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Bass Mate,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Bass Mate,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Tweedy,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Tweedy,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Tweedy,amp.tone,amp.tone,numeric,VERIFIED,28,32,0..100,supported
+amp,Hiwire,amp.gain,gain,numeric,VERIFIED,23,27,0..100,supported
+amp,Hiwire,amp.master,level,numeric,VERIFIED,24,28,0..100,supported
+amp,Hiwire,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Hiwire,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Hiwire,amp.treble,tone,numeric,VERIFIED,27,31,0..100,supported
+amp,Hiwire,amp.presence,amp.presence,numeric,VERIFIED,28,32,0..100,supported
+amp,Cali Crunch,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Cali Crunch,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Cali Crunch,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Cali Crunch,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Cali Crunch,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Cali Crunch,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Class A30,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Class A30,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Class A30,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Class A30,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Class A30,amp.cut,amp.cut,numeric,VERIFIED,28,32,0..100,supported
+amp,Plexi 100,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Plexi 100,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Plexi 100,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Plexi 100,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Plexi 100,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Plexi 100,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Plexi 45,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Plexi 45,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Plexi 45,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Plexi 45,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Plexi 45,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Plexi 45,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Brit 800,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Brit 800,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Brit 800,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Brit 800,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Brit 800,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Brit 800,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,1987 X 50,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,1987 X 50,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,1987 X 50,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,1987 X 50,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,1987 X 50,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,1987 X 50,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Slo 100,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Slo 100,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Slo 100,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Slo 100,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Slo 100,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Slo 100,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Fireman HBE,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Fireman HBE,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Fireman HBE,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Fireman HBE,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Fireman HBE,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Fireman HBE,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Dual Rect,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Dual Rect,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Dual Rect,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Dual Rect,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Dual Rect,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Dual Rect,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Die VH4,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Die VH4,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Die VH4,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Die VH4,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Die VH4,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Die VH4,amp.presence,amp.presence,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Mr. Z38,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Mr. Z38,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Mr. Z38,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Mr. Z38,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Mr. Z38,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Mr. Z38,amp.cut,amp.cut,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Super Rvb,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Super Rvb,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Super Rvb,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Super Rvb,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Super Rvb,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Super Rvb,amp.bright,amp.bright,boolean,SHARED_SCHEMA,28,32,0=Off | 1=On,supported
+amp,AGL,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,AGL,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,AGL,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,AGL,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,AGL,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,AGL,amp.mid_freq,amp.mid_freq,numeric,VERIFIED,28,32,0..100,supported
+amp,MLD,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,MLD,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,MLD,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,MLD,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,MLD,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,MLD,amp.mid_freq,amp.mid_freq,numeric,SHARED_SCHEMA,28,32,0..100,supported
+amp,Optima Air,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Optima Air,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Optima Air,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Optima Air,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Optima Air,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+amp,Stageman,amp.gain,amp.gain,numeric,SHARED_SCHEMA,23,27,0..100,supported
+amp,Stageman,amp.master,amp.master,numeric,SHARED_SCHEMA,24,28,0..100,supported
+amp,Stageman,amp.bass,amp.bass,numeric,SHARED_SCHEMA,25,29,0..100,supported
+amp,Stageman,amp.middle,amp.middle,numeric,SHARED_SCHEMA,26,30,0..100,supported
+amp,Stageman,amp.treble,amp.treble,numeric,SHARED_SCHEMA,27,31,0..100,supported
+ir,JZ120,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,JZ120,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,JZ120,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,DR112,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,DR112,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,DR112,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,TR212,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,TR212,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,TR212,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,HIWIRE412,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,HIWIRE412,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,HIWIRE412,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,CALI 112,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,CALI 112,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,CALI 112,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,A112,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,A112,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,A112,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,GB412,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,GB412,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,GB412,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,M1960AX,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,M1960AX,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,M1960AX,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,M1960AV,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,M1960AV,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,M1960AV,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,M1960TV,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,M1960TV,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,M1960TV,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,SLO412,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,SLO412,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,SLO412,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,FIREMAN 412,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,FIREMAN 412,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,FIREMAN 412,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,RECT 412,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,RECT 412,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,RECT 412,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,DIE412,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,DIE412,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,DIE412,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,MATCH212,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,MATCH212,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,MATCH212,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,UBER412,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,UBER412,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,UBER412,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,BS410,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,BS410,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,BS410,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,A212,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,A212,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,A212,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,M1960AHW,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,M1960AHW,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,M1960AHW,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,M1936,ir.level,ir.level,numeric,VERIFIED,68,78,0..100,supported
+ir,M1936,ir.low_cut,ir.low_cut,numeric,VERIFIED,69,79,0..100,supported
+ir,M1936,ir.high_cut,ir.high_cut,numeric,VERIFIED,70,80,0..100,supported
+ir,BUDDA112,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,BUDDA112,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,BUDDA112,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,Z212,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,Z212,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,Z212,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,SUPERVERB410,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,SUPERVERB410,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,SUPERVERB410,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,VIBROKING310,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,VIBROKING310,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,VIBROKING310,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,AGL_DB810,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,AGL_DB810,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,AGL_DB810,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,AMP_SV212,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,AMP_SV212,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,AMP_SV212,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,AMP_SV410,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,AMP_SV410,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,AMP_SV410,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,AMP_SV810,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,AMP_SV810,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,AMP_SV810,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,BASSGUY410,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,BASSGUY410,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,BASSGUY410,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,EDEN410,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,EDEN410,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,EDEN410,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,MKB410,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,MKB410,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,MKB410,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,G-HBIRD,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,G-HBIRD,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,G-HBIRD,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,G-J15,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,G-J15,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,G-J15,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,M-D45,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,M-D45,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,M-D45,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,CT-Bogna-T75,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,CT-Bogna-T75,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,CT-Bogna-T75,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+ir,CT- BritJH-G12M,ir.level,ir.level,numeric,SHARED_SCHEMA,68,78,0..100,supported
+ir,CT- BritJH-G12M,ir.low_cut,ir.low_cut,numeric,SHARED_SCHEMA,69,79,0..100,supported
+ir,CT- BritJH-G12M,ir.high_cut,ir.high_cut,numeric,SHARED_SCHEMA,70,80,0..100,supported
+mod,CE-1,mod.intensity,mod.intensity,numeric,VERIFIED,47,54,0..100,supported
+mod,CE-1,mod.depth,mod.depth,numeric,VERIFIED,48,55,0..100,supported
+mod,CE-1,mod.rate,mod.rate,numeric,VERIFIED,49,56,0..100,supported
+mod,CE-2,mod.rate_2f,mod.rate_2f,numeric,VERIFIED,47,54,0..100,supported
+mod,CE-2,mod.depth,mod.depth,numeric,SHARED_SCHEMA,48,55,0..100,supported
+mod,ST Chorus,mod.intensity,mod.intensity,numeric,SHARED_SCHEMA,47,54,0..100,supported
+mod,ST Chorus,mod.width_30,mod.width_30,numeric,VERIFIED,48,55,0..100,supported
+mod,ST Chorus,mod.rate,mod.rate,numeric,SHARED_SCHEMA,49,56,0..100,supported
+mod,Vibrato,mod.rate_2f,mod.rate_2f,numeric,SHARED_SCHEMA,47,54,0..100,supported
+mod,Vibrato,mod.depth,mod.depth,numeric,SHARED_SCHEMA,48,55,0..100,supported
+mod,Flanger,mod.level,mod.level,numeric,VERIFIED,47,54,0..100,supported
+mod,Flanger,mod.rate_30,mod.rate_30,numeric,VERIFIED,48,55,0..100,supported
+mod,Flanger,mod.width,mod.width,numeric,VERIFIED,49,56,0..100,supported
+mod,Flanger,mod.f_back,mod.f_back,numeric,VERIFIED,50,57,0..100,supported
+mod,Phase 90,mod.speed_2f,mod.speed_2f,numeric,VERIFIED,47,54,0..100,supported
+mod,Phase 100,mod.intensity,mod.intensity,numeric,SHARED_SCHEMA,47,54,0..100,supported
+mod,Phase 100,mod.speed,mod.speed,numeric,VERIFIED,48,55,0..100,supported
+mod,S.C.F.,mod.speed_2f,mod.speed_2f,numeric,SHARED_SCHEMA,47,54,0..100,supported
+mod,S.C.F.,mod.width_30,mod.width_30,numeric,SHARED_SCHEMA,48,55,0..100,supported
+mod,S.C.F.,mod.mode,mod.mode,enum,VERIFIED,49,56,0=Chorus | 1=P.M. | 2=FLANGER,supported
+mod,S.C.F.,mod.intensity_32,mod.intensity_32,numeric,VERIFIED,50,57,0..100,supported
+mod,U-Vibe,mod.rate_2f,mod.rate_2f,numeric,SHARED_SCHEMA,47,54,0..100,supported
+mod,U-Vibe,mod.depth,mod.depth,numeric,SHARED_SCHEMA,48,55,0..100,supported
+mod,U-Vibe,mod.mode_31,mod.mode_31,enum,VERIFIED,49,56,0=Chorus | 1=Vibrato,supported
+mod,Tremolo,mod.rate_2f,mod.rate_2f,numeric,SHARED_SCHEMA,47,54,0..100,supported
+mod,Tremolo,mod.depth,mod.depth,numeric,SHARED_SCHEMA,48,55,0..100,supported
+mod,SCH-1,mod.rate_2f,mod.rate_2f,numeric,SHARED_SCHEMA,47,54,0..100,supported
+mod,SCH-1,mod.depth,mod.depth,numeric,SHARED_SCHEMA,48,55,0..100,supported
+mod,SCH-1,mod.tone,mod.tone,numeric,VERIFIED,49,56,0..100,supported
+delay,Analog,delay.time,delay.time,numeric,SHARED_SCHEMA,53,61,0..100,supported
+delay,Analog,delay.repeat,delay.repeat,numeric,SHARED_SCHEMA,54,62,0..100,supported
+delay,Analog,delay.mix,delay,numeric,VERIFIED,55,63,0..100,supported
+delay,Digital,delay.time,delay.time,numeric,SHARED_SCHEMA,53,61,0..100,supported
+delay,Digital,delay.repeat,delay.repeat,numeric,SHARED_SCHEMA,54,62,0..100,supported
+delay,Digital,delay.mix,delay.mix,numeric,SHARED_SCHEMA,55,63,0..100,supported
+delay,Mod Delay,delay.time,delay.time,numeric,SHARED_SCHEMA,53,61,0..100,supported
+delay,Mod Delay,delay.repeat,delay.repeat,numeric,SHARED_SCHEMA,54,62,0..100,supported
+delay,Mod Delay,delay.mix,delay.mix,numeric,SHARED_SCHEMA,55,63,0..100,supported
+delay,Mod Delay,delay.mod,delay.mod,numeric,VERIFIED,56,64,0..100,supported
+delay,Tape Echo,delay.time,delay.time,numeric,VERIFIED,53,61,0..100,supported
+delay,Tape Echo,delay.repeat,delay.repeat,numeric,VERIFIED,54,62,0..100,supported
+delay,Tape Echo,delay.mix,delay,numeric,VERIFIED,55,63,0..100,supported
+delay,Phi Delay,delay.time,delay.time,numeric,SHARED_SCHEMA,53,61,0..100,supported
+delay,Phi Delay,delay.repeat,delay.repeat,numeric,SHARED_SCHEMA,54,62,0..100,supported
+delay,Phi Delay,delay.mix,delay.mix,numeric,SHARED_SCHEMA,55,63,0..100,supported
+reverb,Room,reverb.decay,reverb.decay,numeric,SHARED_SCHEMA,61,70,0..100,supported
+reverb,Room,reverb.level,reverb.level,numeric,SHARED_SCHEMA,62,71,0..100,supported
+reverb,Room,reverb.tone,reverb.tone,numeric,SHARED_SCHEMA,63,72,0..100,supported
+reverb,Hall,reverb.decay,reverb.decay,numeric,SHARED_SCHEMA,61,70,0..100,supported
+reverb,Hall,reverb.level,reverb.level,numeric,SHARED_SCHEMA,62,71,0..100,supported
+reverb,Hall,reverb.tone,reverb.tone,numeric,VERIFIED,63,72,0..100,supported
+reverb,Plate,reverb.decay,reverb.decay,numeric,SHARED_SCHEMA,61,70,0..100,supported
+reverb,Plate,reverb.level,reverb.level,numeric,SHARED_SCHEMA,62,71,0..100,supported
+reverb,Spring,reverb.decay,reverb.decay,numeric,VERIFIED,61,70,0..100,supported
+reverb,Spring,reverb.level,reverb,numeric,VERIFIED,62,71,0..100,supported
+reverb,Damp,reverb.decay,reverb.decay,numeric,SHARED_SCHEMA,61,70,0..100,supported
+reverb,Damp,reverb.level,reverb.level,numeric,SHARED_SCHEMA,62,71,0..100,supported
+preset,,patch.level,patch.level,numeric,VERIFIED,73,84,0..100,supported

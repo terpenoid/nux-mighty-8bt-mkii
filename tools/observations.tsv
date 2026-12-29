@@ -1,0 +1,322 @@
+source	block	model	head_decimal	within_amp_burst	following_CC_hex_value_decimal
+menu	amp	Deluxe Rvb	2	0	17=35 18=80 19=50 1A=50 1B=50 09=2 44=50 45=0 46=100
+menu	ir	DR112	2	1	44=50 45=0 46=100
+menu	amp	Bass Mate	3	0	17=35 18=70 19=50 1A=50 1B=50 1C=50 09=17 44=50 45=0 46=100
+menu	ir	BS410	17	1	44=50 45=0 46=100
+menu	amp	Tweedy	4	0	17=45 18=100 19=0 09=2 44=50 45=0 46=100
+menu	ir	DR112	2	1	44=50 45=0 46=100
+menu	amp	Hiwire	6	0	17=25 18=80 19=50 1A=50 1B=50 1C=50 09=4 44=50 45=0 46=100
+menu	ir	HIWIRE412	4	1	44=50 45=0 46=100
+menu	amp	Cali Crunch	7	0	17=50 18=40 19=55 1A=55 1B=30 1C=30 09=5 44=50 45=0 46=100
+menu	ir	CALI 112	5	1	44=50 45=0 46=100
+menu	amp	Class A30	9	0	17=25 18=80 19=50 1A=0 1B=50 09=18 44=50 45=0 46=100
+menu	ir	A212	18	1	44=50 45=0 46=100
+menu	amp	Plexi 100	10	0	17=40 18=65 19=50 1A=50 1B=50 1C=50 09=7 44=50 45=0 46=100
+menu	ir	GB412	7	1	44=50 45=0 46=100
+menu	amp	Plexi 45	11	0	17=30 18=95 19=50 1A=50 1B=50 1C=50 09=7 44=50 45=0 46=100
+menu	ir	GB412	7	1	44=50 45=0 46=100
+menu	amp	Brit 800	12	0	17=35 18=80 19=50 1A=50 1B=50 1C=50 09=9 44=50 45=0 46=100
+menu	ir	M1960AV	9	1	44=50 45=0 46=100
+menu	amp	1987 X 50	13	0	17=40 18=70 19=50 1A=50 1B=50 1C=50 09=10 44=50 45=0 46=100
+menu	ir	M1960TV	10	1	44=50 45=0 46=100
+menu	amp	Slo 100	14	0	17=40 18=90 19=50 1A=50 1B=50 1C=50 09=11 44=50 45=0 46=100
+menu	ir	SLO412	11	1	44=50 45=0 46=100
+menu	amp	Fireman HBE	15	0	17=60 18=45 19=35 1A=40 1B=30 1C=49 09=12 44=50 45=0 46=100
+menu	ir	FIREMAN 412	12	1	44=50 45=0 46=100
+menu	amp	Dual Rect	16	0	17=45 18=49 19=60 1A=55 1B=30 1C=55 09=13 44=50 45=0 46=100
+menu	ir	RECT 412	13	1	44=50 45=0 46=100
+menu	amp	Die VH4	17	0	17=40 18=80 19=50 1A=50 1B=50 1C=50 09=14 44=50 45=0 46=100
+menu	ir	DIE412	14	1	44=50 45=0 46=100
+menu	amp	Mr. Z38	20	0	17=30 18=60 19=50 1A=50 1B=50 1C=50 09=22 44=50 45=0 46=100
+menu	ir	Z212	22	1	44=50 45=0 46=100
+menu	amp	Super Rvb	21	0	17=30 18=50 19=50 1A=64 1B=33 1C=0 09=23 44=50 45=0 46=100
+menu	ir	SUPERVERB410	23	1	44=50 45=0 46=100
+menu	amp	AGL	26	0	17=26 18=60 19=45 1A=44 1B=40 1C=54 09=25 44=50 45=0 46=100
+menu	ir	AGL_DB810	25	1	44=50 45=0 46=100
+menu	amp	MLD	27	0	17=35 18=50 19=50 1A=50 1B=50 1C=50 09=31 44=50 45=0 46=100
+menu	ir	MKB410	31	1	44=50 45=0 46=100
+menu	amp	Optima Air	28	0	17=35 18=65 19=50 1A=50 1B=50 09=33 44=50 45=0 46=100
+menu	ir	G-J15	33	1	44=50 45=0 46=100
+menu	amp	Stageman	29	0	17=25 18=55 19=50 1A=36 1B=50 09=34 44=50 45=0 46=100
+menu	ir	M-D45	34	1	44=50 45=0 46=100
+menu	amp	Jazz Clean	1	0	17=40 18=80 19=45 1A=55 1B=35 1C=1 09=1 44=50 45=0 46=100
+menu	ir	JZ120	1	1	44=50 45=0 46=100
+menu	ir	CT-Bogna-T75	35	0	44=50 45=0 46=100
+menu	ir	G-J15	33	0	44=50 45=0 46=100
+menu	ir	JZ120	1	0	44=50 45=0 46=100
+menu	ir	DR112	2	0	44=50 45=0 46=100
+menu	ir	TR212	3	0	44=50 45=0 46=100
+menu	ir	HIWIRE412	4	0	44=50 45=0 46=100
+menu	ir	CALI 112	5	0	44=50 45=0 46=100
+menu	ir	A112	6	0	44=50 45=0 46=100
+menu	ir	GB412	7	0	44=50 45=0 46=100
+menu	ir	M1960AX	8	0	44=50 45=0 46=100
+menu	ir	M1960AV	9	0	44=50 45=0 46=100
+menu	ir	M1960TV	10	0	44=50 45=0 46=100
+menu	ir	SLO412	11	0	44=50 45=0 46=100
+menu	ir	FIREMAN 412	12	0	44=50 45=0 46=100
+menu	ir	RECT 412	13	0	44=50 45=0 46=100
+menu	ir	DIE412	14	0	44=50 45=0 46=100
+menu	ir	MATCH212	15	0	44=50 45=0 46=100
+menu	ir	UBER412	16	0	44=50 45=0 46=100
+menu	ir	BS410	17	0	44=50 45=0 46=100
+menu	ir	A212	18	0	44=50 45=0 46=100
+menu	ir	M1960AHW	19	0	44=50 45=0 46=100
+menu	ir	M1936	20	0	44=50 45=0 46=100
+menu	ir	BUDDA112	21	0	44=50 45=0 46=100
+menu	ir	Z212	22	0	44=50 45=0 46=100
+menu	ir	SUPERVERB410	23	0	44=50 45=0 46=100
+menu	ir	VIBROKING310	24	0	44=50 45=0 46=100
+menu	ir	AGL_DB810	25	0	44=50 45=0 46=100
+menu	ir	AMP_SV212	26	0	44=50 45=0 46=100
+menu	ir	AMP_SV410	27	0	44=50 45=0 46=100
+menu	ir	AMP_SV810	28	0	44=50 45=0 46=100
+menu	ir	BASSGUY410	29	0	44=50 45=0 46=100
+menu	ir	EDEN410	30	0	44=50 45=0 46=100
+menu	ir	MKB410	31	0	44=50 45=0 46=100
+menu	ir	G-HBIRD	32	0	44=50 45=0 46=100
+menu	ir	G-J15	33	0	44=50 45=0 46=100
+menu	ir	M-D45	34	0	44=50 45=0 46=100
+menu	ir	CT-Bogna-T75	35	0	44=50 45=0 46=100
+menu	ir	CT- BritJH-G12M	36	0	44=50 45=0 46=100
+menu	ir	JZ120	1	0	44=50 45=0 46=100
+menu	mod	CE-2	66	0	2F=29 30=35
+menu	mod	ST Chorus	67	0	2F=50 30=50 31=50
+menu	mod	Vibrato	68	0	2F=50 30=50
+menu	mod	Flanger	69	0	2F=50 30=50 31=50 32=40
+menu	mod	Phase 90	70	0	2F=70
+menu	mod	Phase 100	71	0	2F=50 30=50
+menu	mod	S.C.F.	72	0	2F=70 30=50 31=0 32=50
+menu	mod	U-Vibe	73	0	2F=50 30=15 31=1 32=6
+menu	mod	Tremolo	74	0	2F=50 30=50
+menu	mod	SCH-1	75	0	2F=50 30=50
+menu	mod	CE-1	65	0	2F=35 30=55 31=20
+menu	efx	Eat Dist	72	0	11=50 12=50 13=50
+menu	efx	Red Dirt	73	0	11=50 12=50 13=50
+menu	efx	Crunch	74	0	11=50 12=50 13=50
+menu	efx	Muff Fuzz	75	0	11=50 12=50 13=50
+menu	efx	Katana	76	0	11=1 12=50
+menu	efx	ST Singer	77	0	11=40 12=75 13=25
+menu	efx	Rose Comp	78	0	11=30 12=37
+menu	efx	K Comp	79	0	11=60 12=40 13=60
+menu	efx	Touch Wah	80	0	11=0 12=35 13=90
+menu	efx	Tremolo	81	0	11=50 12=50
+menu	efx	U-Vibe	82	0	11=75 12=70 13=0
+menu	efx	PH 100	83	0	11=50 12=50
+menu	efx	Distortion+	65	0	11=50 12=50
+menu	efx	RC Boost	66	0	11=60 12=50 13=24 14=33
+menu	efx	AC Boost	67	0	11=50 12=50 13=50 14=50
+menu	efx	Dist One	68	0	11=50 12=55 13=40
+menu	efx	T Screamer	69	0	11=50 12=50 13=50
+menu	efx	Blues Drv	70	0	11=50 12=50 13=50
+menu	efx	Morning Drv	71	0	11=65 12=75 13=45
+menu	efx	Eat Dist	72	0	11=50 12=50 13=50
+menu	efx	Red Dirt	73	0	11=50 12=50 13=50
+menu	efx	Crunch	74	0	11=50 12=50 13=50
+menu	efx	Muff Fuzz	75	0	11=50 12=50 13=50
+menu	efx	Katana	76	0	11=1 12=50
+menu	efx	ST Singer	77	0	11=40 12=75 13=25
+menu	efx	Rose Comp	78	0	11=30 12=37
+menu	efx	K Comp	79	0	11=60 12=40 13=60
+menu	efx	Touch Wah	80	0	11=0 12=35 13=90
+menu	efx	Tremolo	81	0	11=50 12=50
+menu	efx	U-Vibe	82	0	11=75 12=70 13=0
+menu	efx	PH 100	83	0	11=50 12=50
+menu	efx	Distortion+	65	0	11=53 12=48
+menu	mod	CE-2	66	0	2F=29 30=35
+menu	mod	ST Chorus	67	0	2F=50 30=50 31=50
+menu	mod	Vibrato	68	0	2F=50 30=50
+menu	mod	Flanger	69	0	2F=50 30=50 31=50 32=40
+menu	mod	Phase 90	70	0	2F=70
+menu	mod	Phase 100	71	0	2F=50 30=50
+menu	mod	S.C.F.	72	0	2F=70 30=50 31=0 32=50
+menu	mod	U-Vibe	73	0	2F=50 30=15 31=1 32=6
+menu	mod	Tremolo	74	0	2F=50 30=50
+menu	mod	SCH-1	75	0	2F=50 30=50
+menu	mod	CE-1	65	0	2F=35 30=55 31=20
+menu	delay	Digital	66	0	35=50 36=50 37=50
+menu	delay	Mod Delay	67	0	35=40 36=30 37=15 38=65
+menu	delay	Tape Echo	68	0	35=79 36=17 37=24
+menu	delay	Phi Delay	69	0	35=60 36=35 37=25
+menu	reverb	Room	1	0	3D=50 3E=50 3F=50
+menu	reverb	Hall	2	0	3D=35 3E=20 3F=50
+menu	reverb	Plate	3	0	3D=25 3E=18
+menu	reverb	Spring	4	0	3D=20 3E=19
+menu	reverb	Damp	5	0	3D=31 3E=21
+menu	reverb	Room	1	0	3D=46 3E=53 3F=48
+menu	ir	DR112	2	0	44=50 45=0 46=100
+menu	ir	JZ120	1	0	44=50 45=0 46=100
+menu	delay	Analog	1	0	35=50 36=40 37=40
+menu	delay	Analog	65	0	
+menu	delay	Analog	1	0	
+menu	delay	Analog	65	0	
+menu	delay	Analog	1	0	
+menu	delay	Analog	65	0	
+menu	gate	Noise Gate	65	0	
+menu	gate	Noise Gate	1	0	
+menu	efx	Distortion+	1	0	
+menu	efx	Distortion+	65	0	
+menu	efx	Distortion+	1	0	
+menu	efx	Distortion+	65	0	
+menu	amp	Jazz Clean	65	0	
+menu	amp	Jazz Clean	1	0	
+menu	amp	Jazz Clean	65	0	
+menu	ir	JZ120	65	0	
+menu	ir	JZ120	1	0	
+menu	ir	JZ120	65	0	
+menu	mod	CE-1	1	0	
+menu	mod	CE-1	65	0	
+menu	mod	CE-1	1	0	
+menu	mod	CE-1	65	0	
+menu	delay	Analog	1	0	
+menu	delay	Analog	65	0	
+menu	delay	Analog	1	0	
+menu	delay	Analog	65	0	
+menu	reverb	Room	65	0	
+menu	reverb	Room	1	0	
+menu	delay	Analog	1	0	
+menu	mod	CE-1	1	0	
+menu	ir	JZ120	1	0	
+menu	amp	Jazz Clean	1	0	
+menu	efx	Distortion+	1	0	
+menu	gate	Noise Gate	65	0	
+menu	efx	Distortion+	65	0	
+menu	amp	Jazz Clean	65	0	
+menu	ir	JZ120	65	0	
+menu	mod	CE-1	65	0	
+menu	delay	Analog	65	0	
+menu	reverb	Room	65	0	
+followup	amp	Hiwire	6	0	17=25 18=80 19=50 1A=50 1B=50 1C=50 09=4 44=50 45=0 46=100
+followup	ir	HIWIRE412	4	1	44=50 45=0 46=100
+followup	efx	Muff Fuzz	75	0	11=47 12=52 13=49
+followup	mod	Phase 100	71	0	2F=58 30=46
+followup	delay	Tape Echo	68	0	35=50 36=54 37=49
+followup	reverb	Hall	2	0	3D=49 3E=48 3F=49
+followup	ir	M1936	20	0	44=50 45=0 46=100
+followup	gate	Noise Gate	65	0	
+followup	efx	Muff Fuzz	11	0	
+followup	delay	Tape Echo	4	0	
+followup	reverb	Hall	66	0	
+followup	gate	Noise Gate	1	0	
+followup	efx	Muff Fuzz	75	0	
+followup	amp	Hiwire	70	0	
+followup	ir	M1936	84	0	
+followup	mod	Phase 100	7	0	
+followup	delay	Tape Echo	68	0	
+followup	reverb	Hall	2	0	
+followup	gate	Noise Gate	65	0	
+followup	efx	Muff Fuzz	11	0	
+followup	amp	Hiwire	6	0	
+followup	ir	M1936	20	0	
+followup	mod	Phase 100	71	0	
+followup	delay	Tape Echo	4	0	
+followup	reverb	Hall	66	0	
+controls	efx	RC Boost	66	0	11=48 12=48 13=49 14=51
+controls	efx	Muff Fuzz	75	0	11=47 12=52 13=49
+controls	efx	Katana	76	0	11=1 12=42
+controls	efx	Rose Comp	78	0	11=50 12=50
+controls	efx	Touch Wah	80	0	11=0 12=47 13=48
+controls	efx	Distortion+	65	0	11=53 12=48
+controls	efx	AC Boost	67	0	11=50 12=50 13=50 14=50
+controls	efx	Dist One	68	0	11=54 12=51 13=46
+controls	efx	T Screamer	69	0	11=53 12=48 13=45
+controls	efx	Blues Drv	70	0	11=49 12=55 13=50
+controls	efx	Eat Dist	72	0	11=49 12=48 13=48
+controls	efx	Red Dirt	73	0	11=44 12=51 13=50
+controls	efx	Crunch	74	0	11=52 12=50 13=49
+controls	efx	ST Singer	77	0	11=40 12=75 13=25
+controls	efx	K Comp	79	0	11=53 12=48 13=46
+controls	efx	Tremolo	81	0	11=48 12=46
+controls	efx	U-Vibe	82	0	11=43 12=48 13=0
+controls	efx	PH 100	83	0	11=50 12=51
+controls	amp	Hiwire	6	0	17=25 18=80 19=50 1A=50 1B=50 1C=50 09=4 44=50 45=0 46=100
+controls	ir	HIWIRE412	4	1	44=50 45=0 46=100
+controls	amp	Tweedy	4	0	17=45 18=100 19=0 09=2 44=50 45=0 46=100
+controls	ir	DR112	2	1	44=50 45=0 46=100
+controls	amp	AGL	26	0	17=26 18=60 19=45 1A=44 1B=40 1C=54 09=25 44=50 45=0 46=100
+controls	ir	AGL_DB810	25	1	44=50 45=0 46=100
+controls	amp	Deluxe Rvb	2	0	17=35 18=80 19=50 1A=50 1B=50 09=2 44=50 45=0 46=100
+controls	ir	DR112	2	1	44=50 45=0 46=100
+controls	amp	Bass Mate	3	0	17=35 18=70 19=50 1A=50 1B=50 1C=50 09=17 44=50 45=0 46=100
+controls	ir	BS410	17	1	44=50 45=0 46=100
+controls	amp	Cali Crunch	7	0	17=50 18=40 19=55 1A=55 1B=30 1C=30 09=5 44=50 45=0 46=100
+controls	ir	CALI 112	5	1	44=50 45=0 46=100
+controls	amp	Class A30	9	0	17=25 18=80 19=50 1A=0 1B=50 09=18 44=50 45=0 46=100
+controls	ir	A212	18	1	44=50 45=0 46=100
+controls	amp	Plexi 100	10	0	17=40 18=65 19=50 1A=50 1B=50 1C=50 09=7 44=50 45=0 46=100
+controls	ir	GB412	7	1	44=50 45=0 46=100
+controls	amp	Plexi 45	11	0	17=30 18=95 19=50 1A=50 1B=50 1C=50 09=7 44=50 45=0 46=100
+controls	ir	GB412	7	1	44=50 45=0 46=100
+controls	amp	Brit 800	12	0	17=35 18=80 19=50 1A=50 1B=50 1C=50 09=9 44=50 45=0 46=100
+controls	ir	M1960AV	9	1	44=50 45=0 46=100
+controls	amp	1987 X 50	13	0	17=40 18=70 19=50 1A=50 1B=50 1C=50 09=10 44=50 45=0 46=100
+controls	ir	M1960TV	10	1	44=50 45=0 46=100
+controls	amp	Slo 100	14	0	17=40 18=90 19=50 1A=50 1B=50 1C=50 09=11 44=50 45=0 46=100
+controls	ir	SLO412	11	1	44=50 45=0 46=100
+controls	amp	Fireman HBE	15	0	17=60 18=45 19=35 1A=40 1B=30 1C=49 09=12 44=50 45=0 46=100
+controls	ir	FIREMAN 412	12	1	44=50 45=0 46=100
+controls	amp	Dual Rect	16	0	17=45 18=49 19=60 1A=55 1B=30 1C=55 09=13 44=50 45=0 46=100
+controls	ir	RECT 412	13	1	44=50 45=0 46=100
+controls	amp	Die VH4	17	0	17=40 18=80 19=50 1A=50 1B=50 1C=50 09=14 44=50 45=0 46=100
+controls	ir	DIE412	14	1	44=50 45=0 46=100
+controls	amp	Mr. Z38	20	0	17=30 18=60 19=50 1A=50 1B=50 1C=50 09=22 44=50 45=0 46=100
+controls	ir	Z212	22	1	44=50 45=0 46=100
+controls	amp	Super Rvb	21	0	17=30 18=50 19=50 1A=64 1B=33 1C=0 09=23 44=50 45=0 46=100
+controls	ir	SUPERVERB410	23	1	44=50 45=0 46=100
+controls	amp	MLD	27	0	17=35 18=50 19=50 1A=50 1B=50 1C=50 09=31 44=50 45=0 46=100
+controls	ir	MKB410	31	1	44=50 45=0 46=100
+controls	amp	Optima Air	28	0	17=35 18=65 19=50 1A=50 1B=50 09=33 44=50 45=0 46=100
+controls	ir	G-J15	33	1	44=50 45=0 46=100
+controls	amp	Stageman	29	0	17=25 18=55 19=50 1A=36 1B=50 09=34 44=50 45=0 46=100
+controls	ir	M-D45	34	1	44=50 45=0 46=100
+controls	ir	G-J15	33	0	44=50 45=0 46=100
+controls	ir	DR112	2	0	44=50 45=0 46=100
+controls	ir	TR212	3	0	44=50 45=0 46=100
+controls	ir	HIWIRE412	4	0	44=50 45=0 46=100
+controls	ir	CALI 112	5	0	44=50 45=0 46=100
+controls	ir	A112	6	0	44=50 45=0 46=100
+controls	ir	GB412	7	0	44=50 45=0 46=100
+controls	ir	M1960AX	8	0	44=50 45=0 46=100
+controls	ir	M1960AV	9	0	44=50 45=0 46=100
+controls	ir	M1960TV	10	0	44=50 45=0 46=100
+controls	ir	SLO412	11	0	44=50 45=0 46=100
+controls	ir	FIREMAN 412	12	0	44=50 45=0 46=100
+controls	ir	RECT 412	13	0	44=50 45=0 46=100
+controls	ir	DIE412	14	0	44=50 45=0 46=100
+controls	ir	MATCH212	15	0	44=50 45=0 46=100
+controls	ir	UBER412	16	0	44=50 45=0 46=100
+controls	ir	BS410	17	0	44=50 45=0 46=100
+controls	ir	A212	18	0	44=50 45=0 46=100
+controls	ir	M1960AHW	19	0	44=50 45=0 46=100
+controls	ir	BUDDA112	21	0	44=50 45=0 46=100
+controls	ir	Z212	22	0	44=50 45=0 46=100
+controls	ir	SUPERVERB410	23	0	44=50 45=0 46=100
+controls	ir	VIBROKING310	24	0	44=50 45=0 46=100
+controls	ir	AGL_DB810	25	0	44=50 45=0 46=100
+controls	ir	AMP_SV212	26	0	44=50 45=0 46=100
+controls	ir	AMP_SV410	27	0	44=50 45=0 46=100
+controls	ir	AMP_SV810	28	0	44=50 45=0 46=100
+controls	ir	BASSGUY410	29	0	44=50 45=0 46=100
+controls	ir	EDEN410	30	0	44=50 45=0 46=100
+controls	ir	MKB410	31	0	44=50 45=0 46=100
+controls	ir	G-HBIRD	32	0	44=50 45=0 46=100
+controls	ir	M-D45	34	0	44=50 45=0 46=100
+controls	ir	CT-Bogna-T75	35	0	44=50 45=0 46=100
+controls	ir	CT- BritJH-G12M	36	0	44=50 45=0 46=100
+controls	mod	Phase 100	71	0	2F=58 30=46
+controls	mod	Flanger	69	0	2F=50 30=49 31=46 32=51
+controls	mod	CE-2	66	0	2F=49 30=48
+controls	mod	ST Chorus	67	0	2F=47 30=45 31=51
+controls	mod	Vibrato	68	0	2F=51 30=46
+controls	mod	Phase 90	70	0	2F=100
+controls	mod	S.C.F.	72	0	2F=55 30=56 31=0 32=46
+controls	mod	U-Vibe	73	0	2F=50 30=15 31=1 32=6
+controls	mod	Tremolo	74	0	2F=53 30=46
+controls	mod	SCH-1	75	0	2F=39 30=50
+controls	delay	Mod Delay	67	0	35=50 36=47 37=49 38=50
+controls	delay	Digital	66	0	35=48 36=50 37=50
+controls	delay	Phi Delay	69	0	35=60 36=35 37=25
+controls	reverb	Hall	2	0	3D=49 3E=48 3F=49
+controls	reverb	Room	1	0	3D=46 3E=53 3F=48
+controls	reverb	Plate	3	0	3D=25 3E=18
+controls	reverb	Damp	5	0	3D=54 3E=55
