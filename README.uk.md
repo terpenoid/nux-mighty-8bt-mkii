@@ -6,22 +6,33 @@
 
 ## Швидкий старт
 
-Відкрийте каталог вихідного коду в Linux. Потрібні Python 3.10 або новіший, venv і pip. Інтерфейс використовує PySide6 Essentials. Для MIDI через Mido та python-rtmidi потрібна ALSA. Якщо pip не знаходить сумісний wheel RtMidi для Python 3.14, дивіться [інструкції зі встановлення](docs/development.md).
+Для Linux потрібні Bash, Git, util-linux, Python 3.10 або новіший із venv, ALSA та графічне середовище. Поки проєкт приватний, потрібен доступ до репозиторію. В Ubuntu/Kubuntu із Python 3.14 за потреби один раз встановіть засоби збирання.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -e '.[gui]'
-.venv/bin/nux-gui --demo
+sudo apt install git python3-venv python3-dev build-essential pkg-config libasound2-dev
 ```
+
+```sh
+git clone https://github.com/terpenoid/nux-mighty-8bt-mkii.git
+cd nux-mighty-8bt-mkii
+./install.sh
+./run.sh --demo
+```
+
+Інсталятор завантажує залежності й створює локальне середовище. Активувати його не потрібно. Для базової діагностики виконайте `./install.sh --check`. Про бібліотеки Qt, вибір Python та усунення проблем читайте в [інструкції зі встановлення](docs/development.md).
 
 Demo працює зі зразком банку пресетів у пам’яті без підключення підсилювача. Режим імітує керування та беззвучну драм-машину. Захоплення звуку недоступне. Відповідність заводським пресетам не гарантована.
 
+Закрийте редактор, виконайте `git pull --ff-only`, потім знову `./install.sh`. Інсталятор зберігає одну попередню керовану інсталяцію й відновлює робочу копію за звичайного збою. Для подробиць є `./install.sh --verbose`. Перегляньте резервні копії через `./install.sh --cleanup --dry-run` і підтвердьте видалення через `./install.sh --cleanup`. Для деінсталяції очистьте резервні інсталяції та видаліть локальний каталог `.venv-app`. Налаштування та резервні копії пресетів зберігаються окремо. Після переривання скористайтеся [інструкцією з відновлення](docs/development.md#updates-and-recovery).
+
+Для USB MIDI потрібен доступ до секвенсора ALSA.
+
 ## Гра та редагування
 
-- Для роботи з підсилювачем запустіть `.venv/bin/nux-gui`. У Connection Settings виберіть USB MIDI або пристрій Bluetooth MIDI. Для Bluetooth потрібні BlueZ, системний Python із D-Bus і PyGObject та ALSA MIDI. Для тюнерів Audio й Combo додатково потрібні USB PCM та `arecord`.
+- Для роботи з підсилювачем запустіть `./run.sh`. У Connection Settings виберіть USB MIDI або пристрій Bluetooth MIDI. Для Bluetooth потрібні BlueZ, системний Python із D-Bus і PyGObject та ALSA MIDI. Для тюнерів Audio й Combo додатково потрібні USB PCM та `arecord`.
 - Виберіть один із семи пресетів. Змініть звук повзунками чи ручками та порівняйте зі збереженими значеннями. Доступні 98 іменованих моделей, Parameter Memory, User Defaults і пари AMP/IR.
 - У Drum Machine є 67 ритмів і Tempo Trainer. Виберіть тюнер Native, Audio або Combo залежно від доступних входів.
-- Без обладнання спробуйте `.venv/bin/nux --help` і `.venv/bin/nux model list amp`.
+- Без обладнання спробуйте `.venv-app/bin/nux --help` і `.venv-app/bin/nux model list amp`.
 
 ## Безпека пресетів
 

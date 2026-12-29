@@ -6,22 +6,33 @@ An independent Linux editor and controller for the **NUX Mighty 8BT MKII**. This
 
 ## Quick start
 
-From the source directory on Linux, use Python 3.10+ with venv and pip. The GUI uses PySide6 Essentials. Mido and python-rtmidi require the ALSA runtime for MIDI. For Python 3.14, check [installation notes](docs/development.md) if pip cannot find a compatible RtMidi wheel.
+On Linux, use Bash, Git, util-linux, Python 3.10+ with venv, ALSA and a graphical desktop. You need repository access while the project is private. On Ubuntu/Kubuntu with Python 3.14, prepare the build tools once if missing.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -e '.[gui]'
-.venv/bin/nux-gui --demo
+sudo apt install git python3-venv python3-dev build-essential pkg-config libasound2-dev
 ```
+
+```sh
+git clone https://github.com/terpenoid/nux-mighty-8bt-mkii.git
+cd nux-mighty-8bt-mkii
+./install.sh
+./run.sh --demo
+```
+
+The installer downloads dependencies and creates a local environment. No activation is needed. Run `./install.sh --check` for basic diagnostics. See [installation notes](docs/development.md) for Qt libraries, Python selection and troubleshooting.
 
 Demo uses an example preset bank in memory, without connecting to an amp. It simulates controls and silent drums. It cannot capture sound or guarantee factory presets.
 
+Close the editor, run `git pull --ff-only`, then rerun `./install.sh`. Updates retain one previous managed installation and restore the working copy on ordinary failure. Use `./install.sh --verbose` for details. Preview backups with `./install.sh --cleanup --dry-run` and confirm removal with `./install.sh --cleanup`. To uninstall, clean up backups and remove the local `.venv-app`. Settings and preset backups stay separate. See [recovery instructions](docs/development.md#updates-and-recovery) after an interruption.
+
+USB MIDI needs ALSA sequencer permissions.
+
 ## Playing and editing
 
-- Run `.venv/bin/nux-gui` for hardware. Choose USB MIDI or a Bluetooth MIDI peer in Connection Settings. Bluetooth needs BlueZ, system Python with D-Bus and PyGObject, and ALSA MIDI. Audio and Combo tuning also need USB PCM and `arecord`.
+- Run `./run.sh` for hardware. Choose USB MIDI or a Bluetooth MIDI peer in Connection Settings. Bluetooth needs BlueZ, system Python with D-Bus and PyGObject, and ALSA MIDI. Audio and Combo tuning also need USB PCM and `arecord`.
 - Select one of seven presets, use sliders or knobs to edit the live sound and compare against stored settings. Explore 98 named models, Parameter Memory, User Defaults and AMP/IR pairing.
 - Open Drum Machine for 67 rhythms and Tempo Trainer. Choose Native, Audio or Combo tuning according to the available inputs.
-- Try `.venv/bin/nux --help` and `.venv/bin/nux model list amp` offline.
+- Try `.venv-app/bin/nux --help` and `.venv-app/bin/nux model list amp` offline.
 
 ## Preset safety
 

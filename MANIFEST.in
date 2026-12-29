@@ -1,0 +1,6 @@
+include install.sh run.sh README.uk.md CHANGELOG.md AGENTS.md
+include docs/*.md
+include tools/installer.py tools/semantic_catalog.py tools/observations.tsv
+include tests/support.py
+include tests/fixtures/legacy-bank.json tests/fixtures/parameters.csv
+include tests/fixtures/patch-level.txt tests/fixtures/rhythms.tsv

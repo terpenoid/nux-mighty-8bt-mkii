@@ -2,6 +2,8 @@
 /research
 /var/
 .venv/
+/.venv-app
+/.venv-app-save.*
 venv/
 __pycache__/
 *.py[cod]

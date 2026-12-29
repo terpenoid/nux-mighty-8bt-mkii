@@ -1,10 +1,69 @@
-# Installation and development
+# Linux installation and development
 
-Use the [source quick start](../README.md) on Linux. Qt needs a working desktop platform plugin and its system libraries. Install `.[gui,test]` in a virtual environment for full coverage. For CLI only, omit extras. A built wheel accepts the same extras. The package requires Python ≥3.10, Mido 1.x and python-rtmidi 1.x. PySide6 Essentials brings matching Shiboken. Qt Addons are unnecessary.
+## Local installation
 
-A binary python-rtmidi wheel may be unavailable on Python 3.14. Prefer a supported interpreter with wheels or build against the distribution's ALSA development libraries. On Ubuntu with matching CPython 3.14 and architecture, another option is to extract the trusted distribution python3-rtmidi package with `dpkg-deb -x` into an empty staging directory. Copy only its rtmidi package and corresponding dist-info from usr/lib/python3/dist-packages into the new environment's site-packages. Verify `python -c 'import rtmidi'` and `python -m pip check`. Never mix Python ABIs.
+Follow the [quick start](../README.md) from a writable checkout on a filesystem that permits execution. Use Bash, GNU coreutils and flock (util-linux). Keep the checkout at a fixed path. Close the application before updates. Run `./install.sh --help` for options or `./install.sh --check --python /usr/bin/python3` for a read-only check of Python, venv, bundled pip and ALSA. This does not contact PyPI, probe devices or verify the display server.
 
-USB MIDI requires ALSA sequencer access. Bluetooth also needs BlueZ MIDI, system D-Bus and dbus-python and PyGObject importable from `/usr/bin/python3`. Check with `/usr/bin/python3 -I -c 'import dbus, gi'`. USB audio uses `arecord` from alsa-utils.
+Use `./install.sh --python /path/to/python3` to select another available interpreter. Use a standard CPython with venv and ensurepip. On Ubuntu install python3-venv or its matching versioned package. The installer builds a fresh non-editable copy with the gui extra, checks imports, ALSA backend availability, package data, CLI help and dependencies. It never installs OS packages. Use `./run.sh --help`, `./run.sh --demo` or `.venv-app/bin/nux --help`. Normal launch with `./run.sh` uses the existing connection preferences.
+
+### Dependency and Python compatibility
+
+| Area | Requirements |
+|---|---|
+| Base and CLI | Python >=3.10, Mido 1.x, python-rtmidi 1.x and libasound.so.2 on Linux. See pyproject.toml for exact bounds. |
+| GUI | PySide6-Essentials and matching Shiboken6. Qt Addons are unnecessary. Use a working Wayland or X11 plugin. |
+| USB MIDI | ALSA sequencer access for the current user and a USB data cable. |
+| Bluetooth MIDI | BlueZ MIDI, system D-Bus, ALSA MIDI and system Python bindings. On Ubuntu use bluez, python3-dbus and python3-gi. Check imports with `/usr/bin/python3 -I -c 'import dbus, gi'`. |
+| Audio and Combo tuner | USB PCM access and arecord from alsa-utils. Native tuning uses MIDI. |
+| Tests | test extra (pytest) plus gui for full coverage. |
+| Build | setuptools.build_meta with setuptools >=68. pip handles isolated build dependencies. Source builds of RtMidi also need native tools. |
+
+Demo needs no device, Bluetooth stack or audio tools. For a missing Qt library, check [Qt Linux dependencies](https://doc.qt.io/qt-6/linux-requirements.html). On Ubuntu a missing XCB cursor library can be installed with `sudo apt install libxcb-cursor0`. Check OpenGL, EGL and xkbcommon libraries too. An offscreen test does not verify a desktop session.
+
+The project declares Python >=3.10. This snapshot covers standard CPython on glibc Linux x86-64. Wheel availability and Python limits vary by dependency release.
+
+| Python | PyPI compatibility | Installation and offline runtime |
+|---|---|---|
+| <3.10 | Outside the project requirement | Unsupported |
+| 3.10–3.12 | RtMidi 1.5.8 wheels, compatible Qt wheels | Unverified |
+| 3.13 | RtMidi source, compatible Qt wheels | Unverified |
+| 3.14 | RtMidi source, Qt 6.12.1 supports this Python, 6.10.0 excludes it | Tested on Ubuntu 26.04 x86-64 with Python 3.14.4 |
+| 3.15 | Qt 6.12.1 metadata allows it, RtMidi source build unverified | Unverified |
+| Later | Recheck all dependencies | Unverified |
+
+[RtMidi 1.5.8](https://pypi.org/project/python-rtmidi/1.5.8/) provides manylinux_2_28 wheels through CPython 3.12 on x86-64. [Qt Essentials](https://pypi.org/project/PySide6-Essentials/6.12.1/) and Shiboken 6.12.1 use manylinux_2_34 on x86-64. Older glibc, other architectures and free-threaded builds need separate checks.
+
+### If installation fails
+
+- Check connectivity to PyPI and the first pip error. pip normally prefers a compatible wheel for the selected version. Without one, it builds RtMidi from source using Meson and Cython. On Ubuntu/Kubuntu run `sudo apt install build-essential pkg-config python3-dev libasound2-dev` manually for the default Python. Match Python headers to your interpreter. Check `pkg-config --modversion alsa`. JACK is optional.
+- If you cannot install headers, try an existing Python with wheels, for example `./install.sh --python /usr/bin/python3.12`. Do not copy distro extensions across ABIs or enable system site packages. If neither route works, ask the system administrator for the matching development packages.
+
+### Updates and recovery
+
+Close the editor. Run `git pull --ff-only` and then `./install.sh`. Each run rebuilds the application at its final path even when the version stays the same. Use `./install.sh --verbose` for pip details or combine it with `--check` and `--python PATH`. No persistent installer log is required.
+
+A first install needs one environment. A successful update retains the previous working environment in a printed `.venv-app-save.*/previous` directory. Allow temporary space for three environments plus build files during updates. The installer holds a checkout lock and removes older verified backups only after the new installation passes its checks. Keep personal files outside these environments.
+
+Preview eligible backups and empty transaction markers with `./install.sh --cleanup --dry-run`. Use `./install.sh --cleanup` and type `yes` to remove the listed items offline. Any other answer cancels. This leaves the current environment alone. Unmarked legacy directories, links, copies from other checkouts and environments whose file inventory changed need manual review. To uninstall, clean up backups and remove only the local `.venv-app` you recognize. This preserves the developer environment, settings and preset backups.
+
+An ordinary error, Ctrl+C or SIGTERM during installation normally restores the old environment and discards the incomplete attempt. Check the reported stage and recovery message before retrying. A power loss or forced kill may leave an interrupted transaction. Recovery is not crash-proof.
+
+1. Stop the editor and ensure all installation processes have exited. Inspect the reported directory and its `previous` subdirectory. Keep any older backups intact.
+2. If the active environment is incomplete, move it aside to a new unused path. Verify the saved environment's `.mighty-controller` names this exact checkout and check its `pyvenv.cfg` and launchers.
+3. Only if the original `.venv-app` path is free, move the verified `previous` directory back to that exact path. Never run a moved environment elsewhere. Use this same procedure for an intentional rollback.
+4. Move the interrupted save directory outside the checkout for inspection. If no installation existed before, retry a fresh install. Otherwise check `./run.sh --help` and `./run.sh --demo`. When ownership or completeness is unclear, preserve all copies for manual review.
+
+## Developer installation
+
+Keep development separate from the end-user installation. From the source root run
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[gui,test]'
+.venv/bin/nux-gui --demo
+```
+
+For CLI only, install `.` without extras in a fresh environment. For packaging, install `build` in a separate build venv and run `python -m build` to build the sdist and a wheel from it. Compare with `python -m build --wheel` from the checkout. Install each archive in a separate environment and append `[gui]` to its quoted path for desktop support.
 
 ## Architecture
 
@@ -22,7 +81,7 @@ From the source root with a fresh environment, run the following in a subshell. 
   root=$(mktemp -d)
   export HOME="$root" XDG_CONFIG_HOME="$root/config" XDG_DATA_HOME="$root/data"
   export XDG_STATE_HOME="$root/state" XDG_CACHE_HOME="$root/cache" QT_QPA_PLATFORM=offscreen
-  .venv/bin/python -m pip install -e '.[gui,test]'
+  export TMPDIR="$root" XDG_RUNTIME_DIR="$root"
   .venv/bin/python tools/semantic_catalog.py
   .venv/bin/python -m pytest -ra
   .venv/bin/python -m pip wheel --no-deps -w dist .

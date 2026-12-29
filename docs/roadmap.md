@@ -5,7 +5,12 @@ Phase 3.11 remains **IN PROGRESS**.
 - 3.11.1 Project Audit & Product Separation — **COMPLETE**
 - 3.11.2 Local Archival & Recovery Verification — **COMPLETE**
 - 3.11.3 Clean Product Migration & Repository Preparation — **COMPLETE**. The owner accepted the editor in Demo mode. Local production cutover and offline regression passed.
-- 3.11.4 Expanded packaging validation — **PLANNED**
+- 3.11.4 Linux Installation & Packaging Validation — **COMPLETE**
+- 3.11.5 KDE Desktop Integration — **PLANNED**
+
+Before release, validate a clean Ubuntu/Kubuntu installation, test additional
+Python versions in practice, define the release dependency policy and
+normalize sdist owner metadata.
 
 Before release review SAVE-01 and SAVE-02 together. Trace USB authorization from GUI backup verification to worker submission and evaluate enforcing verified copy identity and single use at the worker boundary.
 
@@ -48,9 +53,8 @@ on the latest development checkout.
   builds and `.deb` packaging are lower priorities.
 - **Repository and distribution.** Before any upload, audit tracked files
   and Git history for private data. Check third-party provenance, licenses
-  and redistribution rights. Keep private evidence outside the product. Prepare for GitHub hosting
-  and sharing with other users. Once approved, configure and verify a
-  remote backup of the Git repository.
+  and redistribution rights. Keep private evidence outside the product. The initial private GitHub backup was verified by cloning.
+  Review distribution separately before sharing with other users.
 
 Repository creation, private or public visibility, licensing decisions,
 pushing to a remote and creating a release tag each require separate

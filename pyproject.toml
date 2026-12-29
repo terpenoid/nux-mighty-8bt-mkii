@@ -28,4 +28,4 @@ nux = ["editor_catalog.json", "semantic_catalog.json", "demo_bank.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-norecursedirs = ["archive", "research", "var", "build", "dist", ".venv"]
+norecursedirs = ["archive", "research", "var", "build", "dist", ".venv", ".venv-app", ".venv-app-save.*"]
