@@ -390,7 +390,7 @@ class Window(QMainWindow):
         self.startup = QTimer(self)
         self.startup.setSingleShot(True)
         self.startup.timeout.connect(self._start_on_launch)
-        if demo or gui_connection.enabled(self.settings, "auto_connect"):
+        if demo or (not self.saver.notice() and gui_connection.enabled(self.settings, "auto_connect")):
             self.startup.start(0)
 
     def select_transport(self):
@@ -674,6 +674,8 @@ class Window(QMainWindow):
         self.update_hint()
 
     def _start_on_launch(self):
+        if self.saver.notice():
+            return
         self.startup_wait = not self.demo and gui_connection.enabled(self.settings, "auto_reconnect")
         self._start_connection()
 
@@ -1004,7 +1006,7 @@ class Window(QMainWindow):
 
     def _connection_lost(self, worker):
         self.status.setText("Connection lost · stale")
-        if (self.demo or not worker.connection_lost
+        if (self.demo or self.saver.notice() or not worker.connection_lost
                 or not gui_connection.enabled(self.settings, "auto_reconnect")):
             return
         if worker.identity is None:
@@ -1015,6 +1017,10 @@ class Window(QMainWindow):
         self._wait_for_device()
 
     def closeEvent(self,event):
+        if self.saver.review and self.saver.review.job:
+            self.saver.review.cancel_read()
+            event.ignore()
+            return
         self.startup.stop()
         self._stop_recovery()
         if self.saver.busy:

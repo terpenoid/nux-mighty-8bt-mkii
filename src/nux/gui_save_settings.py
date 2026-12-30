@@ -29,7 +29,13 @@ class BackupPolicy:
         if not self.directory.is_absolute():
             raise ValueError("Choose an absolute backup directory in Preset Save Settings.")
         folder = self.directory / ("demo" if demo else "real")
-        folder.mkdir(parents=True, exist_ok=True)
+        default = Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.GenericDataLocation))
+        if self.directory != default / "Mighty Controller" / "preset-backups":
+            if not self.directory.is_dir():
+                raise ValueError("Backup directory unavailable. Reconnect the drive or choose a directory.")
+            folder.mkdir(exist_ok=True)
+        else:
+            folder.mkdir(parents=True, exist_ok=True)
         return folder / f"{suggested}-{uuid4().hex}.json"
 
 

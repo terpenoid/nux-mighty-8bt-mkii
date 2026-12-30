@@ -44,9 +44,13 @@ KDE receives an icon refresh request when the registration changes. If the icon 
 
 Switching slots can discard live edits. Export a complete bank in Preset Manager first.
 
-Protected Save writes only to the active slot. Before every write, it creates and verifies a backup of the entire bank. The worker rechecks the backup before sending. Keep the backup drive mounted until Save finishes. The confirmation dialog is on by default. Clearing **Confirm before saving preset** skips only the dialog. The backup and all safety checks remain mandatory.
+Protected Save writes only to the active slot. Before every write, it creates and verifies a backup of the entire bank. The worker rechecks the backup before sending. Keep the backup drive mounted until Save finishes. For automatic backups, Demo and real Save can create their own subfolders inside an existing custom folder. If the folder is unavailable, saving stops and your LIVE edits remain. Only the default backup root is created automatically. The confirmation dialog is on by default. Clearing **Confirm before saving preset** skips only the dialog. The backup and all safety checks remain mandatory.
 
 If the result is uncertain, stop and check stored data independently. Never retry blindly. Import and Restore preview stay local. Save As and device restore are unavailable. Bluetooth Save has limited physical coverage.
+
+An interrupted Bluetooth Save puts both Bluetooth and USB preset saving on hold. Choose **Review…** now or later in **Preset Manager**. You can still read, compare, export and edit. Editing or selecting presets can change LIVE. Demo, Drum Machine, Tempo Trainer and Tuner remain available.
+
+Disconnect the editor before the [read-only review](docs/presets.md#interrupted-bluetooth-save). Choose Bluetooth or USB, read twice and select a row to compare the backup, intended settings and current presets. USB identification is manual. Archive a match, accept a different current state or leave the hold in place. Closing without verification releases the hold without establishing what was stored. Keep the backup and its hidden LIVE file together. Choose a private archive folder, preferably on the same drive. Recovery never writes or restores presets.
 
 ## License and attribution
 

@@ -39,3 +39,7 @@ USB `0B 01 ii` plus LIVE bytes 0–126 expects `0B 03 ii` plus seven zero bytes.
 Drum `19 00` returns `19 02` then playback, rhythm, volume, bass, middle, treble, tempo high and low. BPM = 128 × high + low. Tempo SET `19 01` preserves the first six validated bytes and encodes 60–200 BPM. Confirm by new read. Smart Tap begins `7E 02 19 02`. Decimal CC77 selects playback 0/1, CC78 a [reviewed rhythm](../tests/fixtures/rhythms.tsv), CC79 volume and CC104–106 EQ (0–100).
 
 Native telemetry uses incoming decimal CC112 activity, CC113 chromatic class from A=0, CC114 opaque and CC115 estimated deviation (raw 0–100 minus 50). Deviation expires after 1.5 s. Do not fabricate a missing class. The observed behavior does not establish absolute tuning calibration.
+
+## Read-only Save review
+
+Each pass sends LIVE, seven individually addressed stored requests in order and LIVE again. Two passes must agree across all 896 stored bytes and all four LIVE snapshots. Extra events, stale or malformed replies, address changes and interrupted reads invalidate the observation. The dedicated connection permits only these eight request encodings with output autoreset disabled. No CC, Program Change, tuner, drum, activation or Save request is authorized. Acceptance repeats the pair on a fresh connection. Neither a Bluetooth peer hint nor matching data establishes cross-transport identity or historical delivery. Recovery has synthetic coverage only.

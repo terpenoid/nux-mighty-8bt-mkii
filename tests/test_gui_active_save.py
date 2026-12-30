@@ -529,6 +529,8 @@ def test_auto_backup_failures(setup_save, tmp_path, monkeypatch, fault):
 
     if fault == "mkdir":
         folder.write_bytes(original)
+    else:
+        folder.mkdir()  # Reach the intended publication or confirmation fault.
     monkeypatch.setattr(files, "export_bank", write)
     monkeypatch.setattr(m, "_confirm_save", confirm)
     m.save.click()
@@ -792,3 +794,44 @@ def test_backup_publication_failure_stops_save(setup_save, monkeypatch, fault):
     until(lambda: not saver.busy)
     assert not saves(midi) and not path.exists()
     assert "Backup failed before submission" in saver.details.toPlainText()
+
+
+@pytest.mark.parametrize("demo", [True, False])
+@pytest.mark.parametrize("root", ["default", "custom", "missing"])
+def test_backup_directory_policy(settings, tmp_path, demo, root):
+    default = BackupPolicy.read(settings).directory
+    drive = tmp_path / "drive"
+    custom = drive / "backups"
+    assert not default.exists()
+    if root != "default":
+        settings.setValue("save/directory", str(custom))
+    policy = BackupPolicy.read(settings)
+    if root == "missing":
+        with pytest.raises(ValueError, match="Reconnect the drive"):
+            policy.destination(demo, "trial")
+        assert not drive.exists() and not default.exists()
+        return
+    if root == "custom":
+        custom.mkdir(parents=True)
+    expected = (default if root == "default" else custom) / ("demo" if demo else "real")
+    assert not expected.exists()
+    for _ in range(2):
+        assert policy.destination(demo, "trial").parent == expected
+    assert list(expected.parent.iterdir()) == [expected]
+    assert expected.is_dir() and default.exists() == (root == "default")
+
+
+def test_demo_missing_drive_keeps_edits(setup_save, tmp_path, monkeypatch):
+    w, midi, saver, _ = setup_save
+    drive = tmp_path / "unmounted"
+    w.settings.setValue("save/directory", str(drive / "bank"))
+    w.settings.setValue("save/automatic", True)
+    w.settings.setValue("save/confirm", False)
+    before = bytes(midi.payload), tuple(midi.bank)
+    monkeypatch.setattr(files, "export_bank", lambda *_: pytest.fail("Unexpected backup fallback"))
+    saver.save.click()
+    until(lambda: not saver.busy)
+    assert not drive.exists() and not saves(midi)
+    assert "Reconnect the drive" in saver.details.toPlainText()
+    assert w.modified and saver.save.isEnabled() and w.confirmed.payload == before[0]
+    assert before == (bytes(midi.payload), tuple(midi.bank))

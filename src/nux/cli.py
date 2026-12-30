@@ -217,7 +217,8 @@ def run(args):
                 print(" *" if transport.candidate(name) else "  ", name)
         return
     session = connection.connect() if bluetooth else transport.connect(backend, args.input, args.port)
-    with session as midi:
+    from .bluetooth import save_guard
+    with save_guard.lock(session=True, editing=True), session as midi:
         device = Device(midi)
         if args.cmd in ("block", "model"):
             if args.action in ("list", "show"):

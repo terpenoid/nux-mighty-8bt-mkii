@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 
 from . import files, gui_theme as theme
 from .gui_save_settings import BackupPolicy
-from .bluetooth.save_guard import VerifiedCopy, pending_path
+from .bluetooth.save_guard import VerifiedCopy, blocked
 from .save_backup import UsbBackup, publish_bank
 from .preset_reads import BankSlot, PresetBank
 from .preset_preview import format_changes
@@ -20,6 +20,16 @@ class ActivePresetSaveController(QObject):
     def __init__(self, window):
         super().__init__(window)
         self.window = window
+        self.review = None
+        self.warning = QPushButton("Interrupted Save · Review…")
+        self.warning.clicked.connect(self.open_review)
+        self.warning.setToolTip("Bluetooth Save could not be verified. Saving is disabled. "
+                                "Editing or switching presets can change LIVE.")
+        self.later = QPushButton("Later")
+        self.later.clicked.connect(self.defer)
+        for widget in (self.warning, self.later):
+            window.statusBar().addPermanentWidget(widget)
+            widget.hide()
         self.needs_read = False
         self.save = QPushButton("Save preset 1…")
         self.save.clicked.connect(self.start)
@@ -49,6 +59,38 @@ class ActivePresetSaveController(QObject):
         layout.addWidget(close)
         self.report.clicked.connect(self.dialog.show)
 
+    def defer(self):
+        self.later.hide()
+        self.warning.setText("Save on hold · LIVE may change · Review…")
+
+    def notice(self):
+        pending = not self.window.demo and blocked()
+        if pending and self.warning.isHidden():
+            self.warning.setText("Interrupted Save · Review…")
+            self.warning.show()
+            self.later.show()
+            self.window.statusBar().showMessage("Bluetooth Save unverified. Editing can change LIVE. Saving disabled.")
+        elif not pending and not self.warning.isHidden():
+            self.window.statusBar().clearMessage()
+            self.warning.hide()
+            self.later.hide()
+        return pending
+
+    def open_review(self):
+        from .gui_recovery import Review
+        if self.window.demo or self.busy or self.window.manager_busy or self.review:
+            return
+        self.defer()
+        self.review = Review(self.window)
+        self.review.finished.connect(self.review_finished)
+        self.review.open()
+
+    def review_finished(self):
+        self.review = None
+        self.update_action()
+        if self.window.manager:
+            self.window.manager.update_actions()
+
     @property
     def busy(self):
         return self.action is not None
@@ -67,10 +109,10 @@ class ActivePresetSaveController(QObject):
         self.save.setText(f"Save preset{target}{suffix}")
         modified = w.modified if context and w.port_name and not w.pending and not self.needs_read else None
         w.modifications.setText("Unsaved changes" if modified else "")
-        if "save" not in w.capabilities:
+        if not self.busy and self.notice():
+            reason = "Unresolved Bluetooth Save. Review it in Preset Manager."
+        elif "save" not in w.capabilities:
             reason = "Save unavailable for this connection."
-        elif w.kind_selected == "bluetooth" and not self.busy and pending_path().exists():
-            reason = f"Unresolved Bluetooth Save. Verify the bank and review {pending_path()}"
         elif w.kind_selected == "bluetooth" and w.drum and w.drum.trainer.run.active:
             reason = "End Tempo Trainer before saving."
         elif self.needs_read:
@@ -176,7 +218,7 @@ class ActivePresetSaveController(QObject):
 
     def _uncertain(self, message):
         if self.bluetooth:
-            message += f"\nDo not retry. Verify the bank and review {pending_path()}"
+            message += "\nDo not retry. Review the interrupted Save in Preset Manager."
         self.needs_read = True
         self.window.modified = None
         self._finish("Save outcome uncertain. Read bank in Preset Manager.",

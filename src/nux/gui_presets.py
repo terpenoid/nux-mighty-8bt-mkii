@@ -63,6 +63,7 @@ class PresetManager(QDialog):
         summary.addWidget(self.progress)
         summary.addStretch()
         summary.addWidget(self.selection)
+        self.review = self._button(summary, "Review interrupted Save…", window.saver.open_review)
         layout.addLayout(summary)
         self.table = QTableWidget(7, 4)
         self.table.setHorizontalHeaderLabels(["Slot", "Status", "Amp", "Cabinet"])
@@ -190,6 +191,7 @@ class PresetManager(QDialog):
 
     def update_actions(self):
         idle = not self.busy and not self.window.saver.busy
+        self.review.setVisible(idle and self.window.saver.notice())
         context = self.window.confirmed_context()
         active = context[2] + 1 if context else None
         online = bool(context) and not self.window.pending and self.initial_context is None

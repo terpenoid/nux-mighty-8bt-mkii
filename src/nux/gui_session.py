@@ -16,7 +16,8 @@ from .bluetooth import connection as bluetooth
 from .bluetooth.scalars import scalar_fields
 from .blocks import catalog, target_value, validate_value
 from .active_save import ActiveSaveResult, _send_rechecked, validate_bluetooth_save
-from .bluetooth.save_guard import VerifiedCopy as BluetoothCopy, pending_path
+from .bluetooth import save_guard
+from .bluetooth.save_guard import VerifiedCopy as BluetoothCopy
 from .save_backup import VerifiedCopy, UsbBackup
 from .preset_save import PresetSavePlan, SaveBaseline, SaveContext, SaveIntent, plan_save, recheck_save
 from .demo import DemoTransport
@@ -314,9 +315,9 @@ class Session(QThread):
 
     def _queue_save(self, slot, plan, backup=None):
         self.require("save")
+        if not self.demo:
+            save_guard.available()
         if self.kind == "bluetooth":
-            if pending_path().exists():
-                raise ValueError("Unresolved Bluetooth Save. Verify the stored bank and reservation.")
             if plan and plan.differences and not isinstance(backup, BluetoothCopy):
                 raise ValueError("Missing verified Bluetooth backup")
         with self._plan_lock:
@@ -355,6 +356,7 @@ class Session(QThread):
                 raise ValueError("Save preview is stale, foreign or already consumed")
             if plan is None:
                 self._issued_save = None
+                self._save_epoch = None if self.demo else save_guard.available()
             elif plan.status == "no_changes":
                 request.future.set_result(ActiveSaveResult("no_changes", "Preview contains no changes"))
                 return
@@ -382,7 +384,9 @@ class Session(QThread):
                     # Account for input that arrived behind the last live reply.
                     dev.drain_pending()
                     check_context()
-                    result = _send_rechecked(dev, plan, check_context, backup=request.backup)
+                    result = _send_rechecked(dev, plan, check_context, backup=request.backup,
+                                             epoch=self._save_epoch, demo=self.demo,
+                                             peer=self.identity if bluetooth else None)
                     if bluetooth:
                         self._save_revision += 1
                         logger.info("Bluetooth Save slot=%d status=%s reason=%s",
@@ -805,7 +809,8 @@ class Session(QThread):
     def run(self):
         logger.info("Opening %s session", self.kind)
         try:
-            with self.connection() as midi:
+            scope = nullcontext() if self.demo else save_guard.lock(session=True, editing=True)
+            with scope, self.connection() as midi:
                 if self.kind == "bluetooth":
                     midi.allow_idle_pc = True
                 dev = Device(midi, on_event=self.observe)

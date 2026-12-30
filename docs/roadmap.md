@@ -12,8 +12,8 @@ The first public release is under a feature freeze. Focus on safety, compatibili
 - 3.11.6 Licensing, Provenance & Attribution — **COMPLETE**. The owner accepted MIT licensing, attribution and the provenance review for the current product.
 - 3.11.6.1 Original Demo Preset Bank — **COMPLETE**. All 1,914 offline tests passed. The owner verified all seven examples, editing with sliders and knobs, bank reading, comparison, simulated Save and reset on restart.
 - 3.11.7 Protected Save Hardening — **COMPLETE**. All 1,954 offline tests passed. Physical device acceptance remains scheduled for 3.11.9.
-- 3.11.8 Bluetooth Save Recovery — **PLANNED**
-- 3.11.9 Physical Device Acceptance — **PLANNED**
+- 3.11.8 Bluetooth Save Recovery & Cross-Transport Protection — **COMPLETE**
+- 3.11.9 Physical Device Acceptance — **PLANNED / NEXT**. Awaiting owner authorization.
 - 3.11.10 Clean Linux Installation & Compatibility — **PLANNED**
 - 3.11.11 Public Documentation, Screenshots & Support — **PLANNED**
 - 3.11.12 Release Candidate & Packaging — **PLANNED**
@@ -29,7 +29,7 @@ In Demo mode the owner verified automatic and manual backups, both confirmation 
 
 - SAVE-01 — **ACCEPTED**. The USB worker requires a verified full-bank backup for every changed plan.
 - SAVE-02 — **ACCEPTED**. The exact file and bank are bound to a single issued preview, including cancellation and failed rechecks.
-- Bluetooth reservation recovery remains planned for 3.11.8. Physical acceptance remains separate.
+- R03 — **ACCEPTED** for implementation, offline regression and owner acceptance of simulated recovery. Physical recovery acceptance remains scheduled for 3.11.9.
 
 ## Phase map
 
@@ -95,16 +95,9 @@ two functions can coexist. Drum commands confer no Looper permissions.
 
 ## Bluetooth backlog
 
-- **Resolve an uncertain Save in the GUI.** After `partial_unknown` or a
-  restart, show the pending slot, expected LIVE and backup path. Verify the
-  device and read the addressed stored preset and full bank in a fresh,
-  stable session. Compare the target with both the backup and intended LIVE
-  and check the other six slots. Show whether the intended bank matches,
-  the original bank remains, or the evidence is inconclusive. Offer explicit
-  archival of a resolved reservation, keeping the backup and audit history.
-  Incomplete, conflicting or foreign evidence must leave Save blocked.
-  Verification and resolution must issue no writes, retries or rollback.
-  The current procedure is manual.
+- **Physical recovery acceptance (3.11.9).** Verify the implemented read-only review on both transports with isolated synthetic records. Preserve historical uncertainty.
+- **Future Save protection.** Consider persistent USB recovery and extended USB post-Save bank verification after physical acceptance. Investigate reliable cross-transport device identity and optional filesystem UUID binding.
+- **Recovery tools.** Consider an advanced Recovery Manager and recovery archive management if operational needs justify them.
 - **Connection reliability.** Retain the unexplained BlueZ connection
   aborts and the two initial parameter-session failures
   for investigation. Distinguish discovery, connection, MIDI readiness,
@@ -255,7 +248,7 @@ These options have no assigned phase or approved architecture.
 ## Engineering backlog
 
 After release, separate desktop window coordination from presentation, split Session scheduling from command handlers, isolate Bluetooth IPC from transactions, clarify GUI policy and preset coordination and strengthen catalog schema typing. Preserve serialization and lifecycle tests throughout.
-Include accessibility, keyboard navigation and mixed-DPI in desktop review. Track Bluetooth Connection Reliability and Unresolved Bluetooth Save Recovery independently.
+Include accessibility, keyboard navigation and mixed-DPI in desktop review. Track Bluetooth connection reliability separately from physical verification of the accepted Save recovery workflow.
 
 ## Internationalization & Localization (i18n/l10n) — BACKLOG
 

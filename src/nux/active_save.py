@@ -1,8 +1,10 @@
 """Worker-side evidence for one guarded active-slot Save."""
+from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Literal
 
 from . import protocol
+from .bluetooth import save_guard
 from .models import StoredPreset
 from .save_backup import UsbBackup
 from .preset_save import SaveBaseline, recheck_save
@@ -46,7 +48,13 @@ def _usb_response(dev, check_context):
     raise TimeoutError("Timed out waiting for the observed Save response")
 
 
-def _send_rechecked(dev, plan, check_context, *, backup=None):
+def _send_rechecked(dev, plan, check_context, *, backup=None, epoch=None, demo=False, peer=None):
+    scope = nullcontext() if demo else save_guard.saving(epoch, backup, peer)
+    with scope:
+        return _send_locked(dev, plan, check_context, backup, demo)
+
+
+def _send_locked(dev, plan, check_context, backup, demo):
     """Called only under the worker's Device lock after consuming and rechecking a plan."""
     index = plan.live.index
     bluetooth = getattr(dev.transport, "send_protected_save", None)
@@ -90,6 +98,8 @@ def _send_rechecked(dev, plan, check_context, *, backup=None):
             except OSError as exc:
                 raise ValueError(f"Pre-Save backup unavailable: {exc}") from exc
             check_context()
+            if not demo:
+                save_guard.authorize(packet)
             send_status = "raised"
             dev.transport.send(packet)
             send_status = "returned"

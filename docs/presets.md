@@ -10,7 +10,7 @@ The plan binds fresh LIVE and bank data to the active session and slot. Rechecki
 
 For USB and Demo, the worker requires a new backup bound to the exact preview. After rereading the bank and comparing LIVE with the addressed slot, it syncs the file and its containing directory. It checks the file identity, exact bytes and all seven stored snapshots again before sending. Bluetooth uses the same content checks plus its own persistent reservation. See [wire details](protocol.md).
 
-Choose a mounted, writable destination with space for a complete bank. Publication uses a temporary file, file sync and a hard link that cannot replace an existing destination. If publication, reopening or required synchronization fails, Save stops. Check the selected location and any file left there before preparing a new Save. There is no automatic fallback directory. Keep external storage connected. Verification cannot prevent subsequent replacement, removal, media failure or power loss. A backup supports investigation and manual recovery planning. It does not restore the device.
+Choose a mounted, writable destination with space for a complete bank. Publication uses a temporary file, file sync and a hard link that cannot replace an existing destination. If publication, reopening or required synchronization fails, Save stops. Check the selected location and any file left there before preparing a new Save. There is no automatic fallback directory. For automatic backups, the default root can be created on first use. A custom root must already exist. The editor can create its immediate `demo` or `real` subfolder. If the drive is unavailable, reconnect it or choose another location. Unsaved edits remain in LIVE. Keep external storage connected. Verification cannot prevent subsequent replacement, removal, media failure or power loss. A backup supports investigation and manual recovery planning. It does not restore the device.
 
 - `no_changes` requires no backup or write.
 - `failed_before_send` means no write was attempted. Correct the cause and prepare a new preview.
@@ -21,7 +21,24 @@ USB physical evidence includes slot 6. Bluetooth slots 1 and 2 were independentl
 
 ## Uncertain result
 
-On `partial_unknown` assume the write may have taken effect. Stop editing. Keep the pre-write file and `~/.local/state/nux-controller/bluetooth-save.pending` intact. Verify device identity. In a fresh read-only session compare the addressed stored slot against intended LIVE and the whole bank against the backup. Preserve discrepancies for manual investigation. Do not infer failure from disconnect, clear a reservation by hand or resend. Automatic resolution is unavailable.
+On `partial_unknown` assume the write may have taken effect. Keep the backup and avoid further changes until you have checked the bank. Never retry blindly. For USB Save, read and compare independently. USB Save has no persistent recovery record.
+
+## Interrupted Bluetooth Save
+
+A reservation survives an interruption even if transmission never started. A missing response does not establish failure. Both Bluetooth and USB preset saves stay disabled across current instances sharing your home. Close older versions and other editors. Do not remove state files. Startup pauses automatic connection. Choose **Review…** or **Later**. Reopen the review in Preset Manager.
+
+Outside verification you can connect manually, read banks, compare, export, select presets, edit LIVE, use Drum Machine, Tempo Trainer or Tuner, and run Demo independently. Switching presets can discard edits and further changes can complicate the comparison.
+
+1. Keep the backup drive mounted. If necessary use **Locate backup…** to select a moved backup. Only the exact original file qualifies. Old records support reference comparisons only. After reconnecting storage use **Reload records**.
+2. Isolate the intended physical amplifier. Check unsaved LIVE edits before disconnecting the editor. Stop reconnect attempts and disconnect other sessions. For Bluetooth select the peer in Connection Settings first. For USB connect one matching endpoint.
+3. Choose Bluetooth or USB and **Read amplifier**. Two full reads must agree with stable LIVE throughout. The active slot may differ from the interrupted target. Cancel or choose **Read again** if necessary. No preset is activated, written or restored.
+4. Select a row to compare **Original**, **Intended** and **Current**. Only the target differs between the original and intended banks. A match describes the present bank. It cannot prove what happened earlier. The diagnostic report omits file paths, peer addresses and preset bytes.
+5. Identify the physical amplifier yourself. A compatible Bluetooth hint does not prove identity. USB and changed Bluetooth addresses rely on your manual identification. If this is a different amplifier, select it as different and investigate before proceeding.
+6. With verified evidence, archive a match or explicitly **Accept current state…** for differences you have reviewed. Choose a private folder and approve another pair of reads. Any change to the bank prevents acceptance. **Keep on hold** is the safe default.
+
+If verification is impossible, review the available material and use **Close without verification…** only if you accept that the stored settings may be wrong or unknown. This requires two confirmations and a private archive. You may explicitly choose another available drive. No option changes the historical outcome, repeats a Save or restores a backup. After successful closure connect manually and prepare a fresh Save with a new backup.
+
+The small `bluetooth-save.pending` and `bluetooth-save.hold` records under `~/.local/state/nux-controller` locate the original bank and its hidden sibling `.save-<operation>.live`. Keep them intact. A fully confirmed ordinary Save removes its temporary LIVE file when possible and keeps the backup. Private `save-review-*.json` archives contain available original records, settings, differences and your decision. Only verified backups, exact relocated copies and valid legacy reference banks are included. Legacy references are marked as reference only. A rejected selection does not discard a verified original. Rejected backup and LIVE files remain untouched. The review records rejection metadata without copying those files into the archive. Keep them private on the backup drive or another folder you explicitly choose. They are retained until you manage them yourself. If archiving fails, restore storage access and reload the review. The application cannot identify a substituted drive or guarantee that an existing mount directory still represents the intended storage.
 
 ## Local state
 

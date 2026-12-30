@@ -7,14 +7,14 @@ from time import monotonic
 
 import mido
 
-from .. import drum_control, protocol
+from .. import drum_control, protocol, transport
 from ..active_save import validate_bluetooth_save
 from ..blocks import catalog, model_named, parameters, target_value, validate_value
 from ..models import DeviceInfo
 from ..transport import BACKEND
 from . import endpoints
 from .reassembly import Response
-from .save_guard import VerifiedCopy
+from .save_guard import VerifiedCopy, require_owner
 from .scalars import scalar_fields
 
 # Keep the verified preset requests pinned to their exact wire encodings.
@@ -198,6 +198,7 @@ class BluetoothTransport:
             if self._pending or not self._queue.empty():
                 raise OSError("Pending Bluetooth data before Save")
             self.save_response = self._save_cc = None
+        require_owner(backup)
         backup.reserve()
         self._save_revision = plan.intent.context.revision
         reserved()
@@ -329,6 +330,8 @@ class BluetoothTransport:
                         self._pending = Response(object(), *request, self._start + 2)
             # The input callback may run synchronously inside send.
             logging.getLogger(__name__).debug("Bluetooth TX %s", packet.hex(" "))
+            if transport._review.get():
+                transport.check_read(bytes(message.bytes()))
             self._output.send(message)
         except BaseException:
             self.cancel()
