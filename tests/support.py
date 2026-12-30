@@ -1,16 +1,27 @@
 """Deterministic MIDI endpoints, frames and time for offline tests."""
 from collections import deque
-from importlib.resources import files
-import json
 
 from nux.models import DeviceInfo
 
 
-BANK = json.loads(files("nux").joinpath("demo_bank.json").read_bytes())
-
-
 def preset(i):
-    return bytes.fromhex("F0 43 58 70 0B 02") + bytes([i]) + bytes.fromhex(BANK[i]) + b"\xf7"
+    """Independent stored-frame vectors with varying non-gain bytes."""
+    payload = bytearray((offset + i) % 128 for offset in range(128))
+    payload[27] = 7 + 13 * i
+    return bytes.fromhex("F0 43 58 70 0B 02") + bytes([i]) + payload + b"\xf7"
+
+
+def calibrate_editor(endpoint):
+    """Give gesture, policy and Save tests fixed starting points in slot one."""
+    payload = bytearray(128)
+    payload[2:4] = bytes((7, 1))  # Morning Drv and Jazz Clean
+    payload[5:10] = bytes((1, 65, 65, 1, 1))  # Gate, bypassed CE-1 and Analog, Room, JZ120
+    payload[32] = 1  # Bright
+    payload[27:29] = bytes((40, 80))  # Gain and Master for readback and memory
+    payload[63] = 40  # Delay Mix for pointer and wheel steps
+    payload[84] = 50  # Unity Patch Level
+    endpoint.bank[0] = bytes(payload)
+    endpoint.payload[:] = payload
 
 
 def live(gain=40, index=0):

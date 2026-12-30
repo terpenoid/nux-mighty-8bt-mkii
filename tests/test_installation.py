@@ -91,7 +91,7 @@ def load_installer(root):
 def simulated(checkout):
     installer = load_installer(checkout)
     (checkout / "src/nux").mkdir(parents=True)
-    for name in ("README.md", "pyproject.toml"):
+    for name in ("README.md", "pyproject.toml", "LICENSE"):
         (checkout / name).touch()
 
     def fake(*args, **kwargs):
@@ -105,6 +105,23 @@ def simulated(checkout):
     installer.run = fake
     (checkout / "external").write_text("keep")
     return installer
+
+
+def test_installer_stages_license(simulated, monkeypatch):
+    license_text = (Path(__file__).resolve().parents[1] / "LICENSE").read_bytes()
+    (simulated.ROOT / "LICENSE").write_bytes(license_text)
+    staged = []
+    run = simulated.run
+
+    def inspect_source(*args, **kwargs):
+        if "pip" in args and "install" in args:
+            source = Path(args[-1].removesuffix("[gui]"))
+            staged.append((source / "LICENSE").read_bytes())
+        return run(*args, **kwargs)
+
+    monkeypatch.setattr(simulated, "run", inspect_source)
+    simulated.install([], False)
+    assert staged == [license_text]
 
 
 def test_retention_and_cleanup(simulated, monkeypatch, capsys):

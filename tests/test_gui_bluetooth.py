@@ -10,6 +10,7 @@ from PySide6.QtTest import QTest
 from nux import gui_connection as prefs, protocol
 from nux.bluetooth import connection
 from nux.demo import DemoTransport
+from support import calibrate_editor
 from nux.desktop import Window
 from nux.gui_session import Session
 from test_bluetooth_transport import Fake
@@ -24,6 +25,7 @@ stored = protocol.stored_request
 def radio(monkeypatch, settings, qt_app):
     fake = Fake(monkeypatch)
     fake.amp = DemoTransport()
+    calibrate_editor(fake.amp)
     fake.links = []
 
     @contextmanager

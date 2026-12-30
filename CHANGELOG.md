@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replaced the Demo bank with seven original, reproducible examples for exploring the editor offline. The owner verified editing, comparison, simulated Save and reset on restart.
+- Added the MIT license, author and project links to the distribution metadata. The installer now includes the license in local builds.
 - Added adaptive application icons and optional Linux desktop integration with a Demo action and automatic KDE icon refresh.
 - Added model switching policies, Parameter Memory, User Defaults and AMP/IR pairing.
 - Added Preset Manager, comparison, backup, file preview and protected active-slot Save.

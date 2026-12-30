@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,19 @@ version = "0.1.0"
 requires-python = ">=3.10"
 description = "Mighty Controller, a Linux USB and Bluetooth MIDI editor for the NUX Mighty 8BT MKII"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Kostiantyn Pryliepskyi"}]
+classifiers = [
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Sound/Audio :: MIDI",
+]
 dependencies = ["mido>=1.3,<2", "python-rtmidi>=1.5,<2"]
+
+[project.urls]
+Repository = "https://github.com/terpenoid/nux-mighty-8bt-mkii"
+Issues = "https://github.com/terpenoid/nux-mighty-8bt-mkii/issues"
 
 [project.optional-dependencies]
 gui = ["PySide6-Essentials>=6.10,<7"]

@@ -21,7 +21,7 @@ cd nux-mighty-8bt-mkii
 
 The installer downloads dependencies and creates a local environment. No activation is needed. Run `./install.sh --check` for basic diagnostics. See [installation notes](docs/development.md) for Qt libraries, Python selection and troubleshooting.
 
-Demo uses an example preset bank in memory, without connecting to an amp. It simulates controls and silent drums. It cannot capture sound or guarantee factory presets.
+Demo provides seven original example configurations for exploring the Mighty Controller interface. The in-memory bank is not a factory backup. Demo requires no device and generates or captures no audio.
 
 Close the editor, run `git pull --ff-only`, then rerun `./install.sh`. Updates retain one previous managed installation and restore the working copy on ordinary failure. Use `./install.sh --verbose` for details. Preview backups with `./install.sh --cleanup --dry-run` and confirm removal with `./install.sh --cleanup`. To uninstall, clean up backups and remove the local `.venv-app`. Settings and preset backups stay separate. See [recovery instructions](docs/development.md#updates-and-recovery) after an interruption.
 
@@ -47,5 +47,15 @@ Switching slots can discard live edits. Export a complete bank in Preset Manager
 Protected Save writes only to the active slot. Before every write, it creates and verifies a backup of the entire bank. The confirmation dialog is on by default. Clearing **Confirm before saving preset** skips only the dialog. The backup and all safety checks remain mandatory.
 
 If the result is uncertain, stop and check stored data independently. Never retry blindly. Import and Restore preview stay local. Save As and device restore are unavailable. Bluetooth Save has limited physical coverage.
+
+## License and attribution
+
+The project's original code, documentation and application icons are available under the [MIT License](LICENSE). Copyright (c) 2026 Kostiantyn Pryliepskyi.
+
+Third-party software retains its own licenses. Device and model names identify compatible hardware and controls. Trademarks belong to their respective owners. The project claims no rights in third-party material, including any such content in device data.
+
+## Acknowledgements
+
+Thanks to the contributors to [Mightier Amp](https://github.com/tuntorius/mightier_amp) and [nux-lite-ctl](https://github.com/ARSHIYASHAFIZADE/nux-lite-ctl) for useful public technical references. Mighty Controller was developed independently. Neither project is bundled with the application.
 
 [Usage and troubleshooting](docs/guide.md) · [Presets and Save](docs/presets.md) · [Protocol and models](docs/protocol.md) · [Development and testing](docs/development.md) · [Roadmap](docs/roadmap.md) · [Changes](CHANGELOG.md)

@@ -181,7 +181,7 @@ def install(backups, verbose):
         print("      Downloading Qt or building RtMidi can take several minutes.")
         with tempfile.TemporaryDirectory(dir=hold) as tmp:
             source = Path(tmp)
-            for name in ("pyproject.toml", "README.md"):
+            for name in ("pyproject.toml", "README.md", "LICENSE"):
                 shutil.copyfile(ROOT / name, source / name)
             shutil.copytree(ROOT / "src/nux", source / "src/nux", symlinks=True)
             run(py, "-I", "-m", "pip", "install", f"{source}[gui]", verbose=verbose)

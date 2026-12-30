@@ -2,15 +2,28 @@
 
 Phase 3.11 remains **IN PROGRESS**.
 
+The first public release is under a feature freeze. Focus on safety, compatibility, documentation, packaging and acceptance. New features remain in the backlog. `v0.2.0` is the provisional release candidate. The package version remains `0.1.0`.
+
 - 3.11.1 Project Audit & Product Separation — **COMPLETE**
 - 3.11.2 Local Archival & Recovery Verification — **COMPLETE**
 - 3.11.3 Clean Product Migration & Repository Preparation — **COMPLETE**. The owner accepted the editor in Demo mode. Local production cutover and offline regression passed.
 - 3.11.4 Linux Installation & Packaging Validation — **COMPLETE**
 - 3.11.5 KDE Desktop Integration — **COMPLETE**. The offline regression suite passed all 1,901 tests. The owner accepted desktop integration on KDE Plasma Wayland.
+- 3.11.6 Licensing, Provenance & Attribution — **COMPLETE**. The owner accepted MIT licensing, attribution and the provenance review for the current product.
+- 3.11.6.1 Original Demo Preset Bank — **COMPLETE**. All 1,914 offline tests passed. The owner verified all seven examples, editing with sliders and knobs, bank reading, comparison, simulated Save and reset on restart.
+- 3.11.7 Protected Save Hardening — **PLANNED**
+- 3.11.8 Bluetooth Save Recovery — **PLANNED**
+- 3.11.9 Physical Device Acceptance — **PLANNED**
+- 3.11.10 Clean Linux Installation & Compatibility — **PLANNED**
+- 3.11.11 Public Documentation, Screenshots & Support — **PLANNED**
+- 3.11.12 Release Candidate & Packaging — **PLANNED**
+- 3.11.13 Final Acceptance & Public Release — **PLANNED**
 
 Before release, validate a clean Ubuntu/Kubuntu installation, test additional
 Python versions in practice, define the release dependency policy and
-normalize sdist owner metadata.
+normalize sdist owner metadata. Review the setuptools package discovery warning
+for `nux.icons` and investigate the isolated `Drum context changed` message
+during GUI shutdown.
 
 Before release review SAVE-01 and SAVE-02 together. Trace USB authorization from GUI backup verification to worker submission and evaluate enforcing verified copy identity and single use at the worker boundary.
 
@@ -41,7 +54,6 @@ on the latest development checkout.
 - **Code and documentation.** Audit the architecture, production code,
   dependencies and documentation. Update the README and
   changelog. Review versioning and release scope.
-  `v0.2.0` is a provisional candidate pending owner approval.
 - **Installation and packaging.** Check standard Python packaging, build
   a wheel and test a clean install. Launch outside the checkout without
   local research files, captures or settings. Document how another user

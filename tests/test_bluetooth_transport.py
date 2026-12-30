@@ -511,9 +511,9 @@ def test_private_bus_loss_reports_ownership(monkeypatch):
 @pytest.mark.parametrize("packet", [b"\xb1\x17\x27", b"\xb0\x18\x27", b"\xb0\x17\x65",
                                     b"\xc0\x01", b"\xb0\x17\x28", b"\xb0\x17\x27\x00"])
 def test_scalar_wire_guard(monkeypatch, packet):
-    from nux.demo import DemoTransport
+    from support import live
     fake = Fake(monkeypatch)
-    state = Device(DemoTransport()).live()
+    state = protocol.snapshot(live(gain=40), 12)
     fake.respond = lambda _: [part[:8] + state.payload[50*i:50*i+50] + b"\xf7"
                               for i, part in enumerate(parts(0, 12))]
     with bt.open_ports(fake.link) as midi:

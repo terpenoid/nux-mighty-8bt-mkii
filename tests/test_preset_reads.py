@@ -1,4 +1,6 @@
 """Exercise preset reads on the real worker with an isolated demo endpoint."""
+from importlib.resources import files
+import json
 from time import monotonic, sleep
 
 import pytest
@@ -8,7 +10,12 @@ from nux import protocol
 from nux.demo import DemoTransport
 from nux.gui_session import Session
 from nux.profile import ProfileStore
-from support import preset
+
+
+def preset(i):
+    """Replay exact stored frames, including byte-identical duplicate replies."""
+    bank = json.loads(files("nux").joinpath("demo_bank.json").read_bytes())
+    return bytes.fromhex("F0 43 58 70 0B 02") + bytes([i]) + bytes.fromhex(bank[i]) + b"\xf7"
 
 
 class Endpoint(DemoTransport):

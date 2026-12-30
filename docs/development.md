@@ -16,7 +16,7 @@ Use `./install.sh --python /path/to/python3` to select another available interpr
 | Bluetooth MIDI | BlueZ MIDI, system D-Bus, ALSA MIDI and system Python bindings. On Ubuntu use bluez, python3-dbus and python3-gi. Check imports with `/usr/bin/python3 -I -c 'import dbus, gi'`. |
 | Audio and Combo tuner | USB PCM access and arecord from alsa-utils. Native tuning uses MIDI. |
 | Tests | test extra (pytest) plus gui for full coverage. |
-| Build | setuptools.build_meta with setuptools >=68. pip handles isolated build dependencies. Source builds of RtMidi also need native tools. |
+| Build | setuptools.build_meta with setuptools >=77.0.1 for SPDX license metadata and license files. pip handles isolated build dependencies. Source builds of RtMidi also need native tools. |
 
 Demo needs no device, Bluetooth stack or audio tools. For a missing Qt library, check [Qt Linux dependencies](https://doc.qt.io/qt-6/linux-requirements.html). On Ubuntu a missing XCB cursor library can be installed with `sudo apt install libxcb-cursor0`. Check OpenGL, EGL and xkbcommon libraries too. An offscreen test does not verify a desktop session.
 
@@ -64,6 +64,8 @@ python3 -m venv .venv
 ```
 
 For CLI only, install `.` without extras in a fresh environment. For packaging, install `build` in a separate build venv and run `python -m build` to build the sdist and a wheel from it. Compare with `python -m build --wheel` from the checkout. Install each archive in a separate environment and append `[gui]` to its quoted path for desktop support.
+
+The installer stages the root `LICENSE` with the build inputs. Check that the sdist includes it at the project root and that each wheel contains the same text in `.dist-info/licenses/LICENSE`. Expect `License-Expression: MIT` and `License-File: LICENSE` in the distribution metadata. The project packages declare dependencies for pip to install separately. Review library licenses, plugins and notices again before distributing a bundle.
 
 ## Desktop integration
 
@@ -124,3 +126,28 @@ From the source root with a fresh environment, run the following in a subshell. 
 ```
 
 The catalog tool validates the packaged data. Use `--emit` to review a regenerated semantic catalog before changing it. Tests combine fixed protocol vectors, synthetic bank and audio data, fake clocks, Demo and Qt workers. Synthetic checks cannot extend physical evidence. Verify the wheel from outside the checkout in a second environment with an isolated home, CLI help, offline model listing and offscreen Demo startup and shutdown.
+
+## Demo bank
+
+Run `python tools/demo_bank.py --check` from the source root. The default action
+also checks the resource in the source tree. After editing the named controls,
+regenerate the resource and review the diff.
+
+```sh
+python tools/demo_bank.py --emit > src/nux/demo_bank.json.new &&
+    mv src/nux/demo_bank.json.new src/nux/demo_bank.json
+python tools/demo_bank.py --check
+```
+
+Slot order is Crystal Clean, Blues Drive, Classic Rock, Heavy Rhythm, Metal Lead,
+Ambient Space and Bass Groove. These names describe the examples in the generator
+only. The runtime reads a static list of seven hex strings. No device, backup
+or build-time generation is needed.
+
+Each slot starts as 128 zero bytes. The editor catalog supplies the named model
+IDs, block offsets and control domains. Bit 6 bypasses a block. The generator
+accepts only AMP/IR pairs observed in the semantic catalog. This restriction
+applies only to example design. Patch Level uses offset 84. Inactive fields,
+unknown bytes and the final byte at 127 stay zero as simulation padding.
+Save transmits offsets 0–126 and checks that the tail is unchanged. These choices
+establish neither hardware defaults nor the sound of the examples.

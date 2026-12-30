@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QApplication, QCheckBox, QScrollArea
 
 from nux import protocol, transport
 from nux.demo import DemoTransport
+from support import calibrate_editor
 from nux.desktop import Window
 from nux.gui_session import Session
 
@@ -25,6 +26,7 @@ def until(check):
 class Trace(DemoTransport):
     def __init__(self):
         super().__init__()
+        calibrate_editor(self)
         self.sent = []
         self.lost = self.drop_write = False
 

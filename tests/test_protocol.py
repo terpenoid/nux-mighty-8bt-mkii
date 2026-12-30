@@ -13,7 +13,7 @@ from nux.models import DeviceInfo, LiveState, StoredPreset
 from support import Fake, live, preset
 
 
-@pytest.mark.parametrize("i,gain", list(enumerate([40, 50, 45, 60, 30, 26, 25])))
+@pytest.mark.parametrize("i,gain", list(enumerate([7, 20, 33, 46, 59, 72, 85])))
 def test_presets(i, gain):
     raw = preset(i)
     state = p.snapshot(raw, 11, i)

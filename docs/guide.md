@@ -2,7 +2,9 @@
 
 ## Connect and recover
 
-Use Demo first if you want to explore without device access. In hardware mode open Connection Settings. Use USB MIDI with matching input and output, or power the radio and select the intended Bluetooth MIDI peer. Enable auto-connect only for a known setup. Start with a low listening level. Connecting reads state without sending control changes. Wait for a confirmed snapshot before editing.
+Explore the editor in Demo without connecting a device. Its seven original examples run silently in memory. Simulated Save changes only this session. Restart Demo to restore the examples. The bank is for interface practice, not a factory backup or a set of patches for hardware.
+
+In hardware mode open Connection Settings. Use USB MIDI with matching input and output, or power the radio and select the intended Bluetooth MIDI peer. Enable auto-connect only for a known setup. Start with a low listening level. Connecting reads state without sending control changes. Wait for a confirmed snapshot before editing.
 
 If USB is missing, check the data cable, ALSA sequencer permissions and competing MIDI clients. For Bluetooth check the BlueZ MIDI service, system D-Bus, system Python bindings and ALSA sequencer client availability. Rediscover a peer whose address changed. Bluetooth MIDI carries control data only. Audio streaming is outside this connection.
 

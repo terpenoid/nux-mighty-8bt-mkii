@@ -1,13 +1,15 @@
-"""Presentation of synthetic changes to the packaged demo bank."""
+"""Presentation of changes to a synthetic snapshot."""
 from nux.blocks import catalog, model_named
-from nux.demo import DemoTransport
 from nux.models import LiveState, StoredPreset
 from nux.preset_preview import format_changes
 from nux.preset_reads import compare_bytes
 
 
 def preview(updates, initial=None):
-    payload = DemoTransport().payload
+    payload = bytearray(128)
+    payload[0] = 100  # Sentinel for unlabelled data
+    payload[3] = payload[7] = payload[32] = 1  # Jazz Clean, Analog, Bright
+    payload[27], payload[28], payload[63], payload[84] = 40, 80, 40, 50
     for offset, value in (initial or {}).items():
         payload[offset] = value
     stored = StoredPreset(0, bytes(payload))

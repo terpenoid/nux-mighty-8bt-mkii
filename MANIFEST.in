@@ -1,6 +1,6 @@
 include desktop.sh install.sh run.sh README.uk.md CHANGELOG.md AGENTS.md
 include docs/*.md
-include tools/desktop_integration.py tools/installer.py tools/semantic_catalog.py tools/observations.tsv
+include tools/demo_bank.py tools/desktop_integration.py tools/installer.py tools/semantic_catalog.py tools/observations.tsv
 include tests/support.py
 include tests/fixtures/legacy-bank.json tests/fixtures/parameters.csv
 include tests/fixtures/patch-level.txt tests/fixtures/rhythms.tsv
