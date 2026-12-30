@@ -24,7 +24,7 @@ include = ["nux", "nux.*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-nux = ["editor_catalog.json", "semantic_catalog.json", "demo_bank.json"]
+nux = ["editor_catalog.json", "semantic_catalog.json", "demo_bank.json", "icons/*.svg", "icons/*.png"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -6,7 +6,7 @@ Phase 3.11 remains **IN PROGRESS**.
 - 3.11.2 Local Archival & Recovery Verification — **COMPLETE**
 - 3.11.3 Clean Product Migration & Repository Preparation — **COMPLETE**. The owner accepted the editor in Demo mode. Local production cutover and offline regression passed.
 - 3.11.4 Linux Installation & Packaging Validation — **COMPLETE**
-- 3.11.5 KDE Desktop Integration — **PLANNED**
+- 3.11.5 KDE Desktop Integration — **COMPLETE**. The offline regression suite passed all 1,901 tests. The owner accepted desktop integration on KDE Plasma Wayland.
 
 Before release, validate a clean Ubuntu/Kubuntu installation, test additional
 Python versions in practice, define the release dependency policy and
@@ -46,10 +46,14 @@ on the latest development checkout.
   a wheel and test a clean install. Launch outside the checkout without
   local research files, captures or settings. Document how another user
   can install and start the application.
-- **KDE integration.** Provide an application icon and a menu entry that
-  launches the current working repository through its project environment.
-  The owner can continue developing and using it without installing each
-  release. Evaluate an optional AppImage generation tool. Regular AppImage
+- **KDE integration.** Developer and end-user launchers share a stable
+  application ID and a Launch Demo Mode action. Small window icons use F1b.
+  Larger sizes and the desktop entry use F1b-C by default. The owner verified
+  window icons, Alt+Tab, the taskbar, pinning and the Demo action in developer
+  mode on Plasma Wayland. A separate entry confirmed automatic icon refresh
+  in the application menu, Kickoff and KRunner on installation, palette
+  changes and removal. Verify X11 compatibility separately.
+- **Portable packages.** Evaluate an optional AppImage generation tool. Regular AppImage
   builds and `.deb` packaging are lower priorities.
 - **Repository and distribution.** Before any upload, audit tracked files
   and Git history for private data. Check third-party provenance, licenses

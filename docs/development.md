@@ -65,6 +65,40 @@ python3 -m venv .venv
 
 For CLI only, install `.` without extras in a fresh environment. For packaging, install `build` in a separate build venv and run `python -m build` to build the sdist and a wheel from it. Compare with `python -m build --wheel` from the checkout. Install each archive in a separate environment and append `[gui]` to its quoted path for desktop support.
 
+## Desktop integration
+
+Registration is optional and per user. The installer never edits the menu. Use a checkout with Bash, flock and Python 3.10+ on PATH. From the checkout run
+
+```sh
+./desktop.sh --install --dry-run
+./desktop.sh --install
+./desktop.sh --status
+./desktop.sh --remove --dry-run
+./desktop.sh --remove
+```
+
+The default launcher runs this checkout's `run.sh` and requires a working `.venv-app`. For an editable installation use `./desktop.sh --install --dev`. This runs the absolute `.venv/bin/nux-gui` directly. Python edits take effect on restart. To change an existing registration explicitly add `--switch` to the desired install command. Both modes share one entry. Repeating the same registration leaves unchanged files alone.
+
+Search for **Mighty Controller** in the application menu. Normal launch preserves auto-connect preferences. Use **Launch Demo Mode** from the context menu for offline operation. Pin the launcher manually in Plasma if desired. Removing the entry does not unpin it or erase environments, preferences or backups.
+
+The default F1b-C artwork has a dark rounded backing. The desktop entry references the absolute path of the installed hicolor SVG so menu loaders can open it directly. Theme lookups by application ID remain possible. For a transparent alternative, pass `--palette amber-dark`, `amber-light`, `mono-dark` or `mono-light`. The suffix describes the background. Use `--palette C` to return to the default.
+
+Repeat the install command in the same mode to migrate an original theme-name registration, for example `./desktop.sh --install --dev`. Preview with `--dry-run`. Migration checks the exact legacy entry and original SVG. The new format includes a version and artwork SHA-256. A failed entry replacement restores the prior icon. Each file is replaced atomically. A forced shutdown can still leave an inconsistent pair. If validation fails, preserve both files and inspect them before making changes.
+
+The Qt application supplies transparent F1b in the startup window palette for 16, 22 and 24 logical pixels and F1b-C at 32, 48, 64, 128 and 256. These are rasterized from SVG at 1× and 2× with packaged PNG fallbacks. Qt chooses the nearest representation for other requests. A compositor may reuse one image for decorations and the switcher or prefer the desktop entry. Validate the actual results in your session.
+
+The shared ID is `io.github.terpenoid.MightyController`. Qt sets the desktop file name for Wayland and the application name for the XCB class. The display name stays Mighty Controller. The explicit QSettings organization and application remain unchanged. Offscreen tests verify Qt properties and window icons. On Plasma Wayland the owner verified launch, auxiliary window grouping, window icons, Alt+Tab, the taskbar, pinning and the Demo action in developer mode. A separate entry confirmed automatic updates in the application menu, Kickoff and KRunner through installation, icon changes and removal. X11 remains unverified.
+
+### Files and troubleshooting
+
+The utility writes only `applications/<ID>.desktop` and `icons/hicolor/scalable/apps/<ID>.svg` under an absolute XDG_DATA_HOME (default `~/.local/share`). Status and dry runs check files without starting the target interpreter or sending signals. Installation also verifies imports. Removal checks the generated entry, checkout and icon before deleting. If a file was edited, belongs to another checkout or uses a symlink, inspect it manually. Keep foreign files intact. Menu and icon caches may need time to refresh.
+
+On KDE, a successful change to either file, including removal, triggers a best-effort request to refresh icons. An unchanged registration sends nothing. If the menu, Kickoff or KRunner still shows an old or missing icon, run `./desktop.sh --refresh-icons` from the registered checkout in a Plasma terminal. This checks ownership and requests a refresh without rewriting either file or switching modes.
+
+The helper detects KDE via `XDG_CURRENT_DESKTOP` or `KDE_FULL_SESSION`. It needs `DBUS_SESSION_BUS_ADDRESS` and `dbus-send` to broadcast [KIconLoader icon changes](https://github.com/KDE/kiconthemes/blob/master/src/kiconloader.cpp) for Desktop (0) and Small (3). Each command has a two-second timeout. A skipped or failed notification leaves the file operation intact. Sending a signal does not confirm that Plasma has redrawn an icon.
+
+Keep the external drive mounted at the registered path. A missing mount or executable prevents launch. Remount the drive before checking status. If necessary rerun the appropriate installer or recreate the editable environment. Remove integration before moving the project. After a move, rebuild environments at the new location and register again. If the old checkout is gone, restore it at its original path to remove its entry, or inspect and move aside only the two known files manually. Avoid control characters and equals signs in checkout paths. Literal percent signs use an env prefix for GIO compatibility without a shell.
+
 ## Architecture
 
 protocol and models decode bytes without Qt or backend dependencies. blocks joins the editor schemas to context observations. planner and executor compute and verify transitions. Device owns serialized I/O and readback. USB uses Mido. Bluetooth separates connection management, IPC, transport and segmented response assembly. Demo uses in-memory state.
@@ -81,6 +115,7 @@ From the source root with a fresh environment, run the following in a subshell. 
   root=$(mktemp -d)
   export HOME="$root" XDG_CONFIG_HOME="$root/config" XDG_DATA_HOME="$root/data"
   export XDG_STATE_HOME="$root/state" XDG_CACHE_HOME="$root/cache" QT_QPA_PLATFORM=offscreen
+  unset KDE_FULL_SESSION XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS
   export TMPDIR="$root" XDG_RUNTIME_DIR="$root"
   .venv/bin/python tools/semantic_catalog.py
   .venv/bin/python -m pytest -ra

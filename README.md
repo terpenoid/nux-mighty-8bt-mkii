@@ -27,6 +27,12 @@ Close the editor, run `git pull --ff-only`, then rerun `./install.sh`. Updates r
 
 USB MIDI needs ALSA sequencer permissions.
 
+## Optional desktop launcher
+
+After installation run `./desktop.sh --install` to register the F1b-C launcher. Repeat the command in the same mode to upgrade a previous registration. Find **Mighty Controller** in the application menu. Right-click it and choose **Launch Demo Mode** for offline use. Normal launch uses your connection preferences.
+
+KDE receives an icon refresh request when the registration changes. If the icon is still missing, run `./desktop.sh --refresh-icons` in Plasma. Use `./desktop.sh --status` to check the launcher and `./desktop.sh --remove` before moving or uninstalling the checkout. Developers can use `./desktop.sh --install --dev` with an editable environment. See [desktop integration](docs/development.md#desktop-integration) for switching modes and troubleshooting.
+
 ## Playing and editing
 
 - Run `./run.sh` for hardware. Choose USB MIDI or a Bluetooth MIDI peer in Connection Settings. Bluetooth needs BlueZ, system Python with D-Bus and PyGObject, and ALSA MIDI. Audio and Combo tuning also need USB PCM and `arecord`.

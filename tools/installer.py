@@ -146,6 +146,10 @@ from importlib.resources import files
 from importlib.metadata import version
 import mido, rtmidi, shiboken6
 from nux import desktop
+from nux.identity import DESKTOP, PALETTES, asset
+for palette in (*PALETTES, DESKTOP):
+    if not asset(palette).is_file() or (not palette.startswith("mono") and not asset(palette, "png").is_file()):
+        raise SystemExit("Missing application icon: " + palette)
 if rtmidi.API_LINUX_ALSA not in rtmidi.get_compiled_api():
     raise SystemExit("RtMidi needs ALSA support.")
 for name in ("editor_catalog", "semantic_catalog", "demo_bank"):

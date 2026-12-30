@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QSizePolicy, QRadioButton, QVBoxLayout, QWidget,
 )
 
+from . import identity
 from .blocks import catalog, definitions, parameters
 from . import gui_theme as theme
 from .gui_theme import STRIPS, STYLE
@@ -1055,7 +1056,7 @@ class Window(QMainWindow):
 
 def launch(demo, reset_window_geometry=False):
     app = QApplication.instance() or QApplication(sys.argv[:1])
-    app.setApplicationName("Mighty Controller")
+    identity.configure(app)
     settings = QSettings("NUX Controller", "Mighty 8BT MKII")
     if reset_window_geometry:
         settings.remove("window/geometry")

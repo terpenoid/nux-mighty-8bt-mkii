@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added adaptive application icons and optional Linux desktop integration with a Demo action and automatic KDE icon refresh.
 - Added model switching policies, Parameter Memory, User Defaults and AMP/IR pairing.
 - Added Preset Manager, comparison, backup, file preview and protected active-slot Save.
 - Added Audio, Native and Combo tuners, Drum Machine and Tempo Trainer.
