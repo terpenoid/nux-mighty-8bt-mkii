@@ -228,3 +228,43 @@ def test_no_changes_and_inactive_target(protected, radio):
     assert worker.submit_active_save(plan).result(3).status == "no_changes"
     assert worker.submit_active_save(plan).result(3).status == "failed_before_send"
     assert SAVE not in radio.actions and not pending_path().exists()
+
+
+@pytest.mark.parametrize("automatic", [False, True])
+@pytest.mark.parametrize("confirm", [False, True])
+def test_bluetooth_backup_policy(protected, radio, settings, tmp_path, monkeypatch, automatic, confirm):
+    from PySide6.QtWidgets import QFileDialog
+
+    w = protected
+    settings.setValue("save/automatic", automatic)
+    settings.setValue("save/confirm", confirm)
+    before = tuple(radio.amp.bank)
+    reply = radio.respond
+    calls = []
+
+    def respond(packet):
+        if packet == SAVE:
+            assert pending_path().exists()
+            radio.amp.bank[0] = bytes(radio.amp.payload)
+            return [REPLY]
+        return reply(packet)
+
+    def pick(*args):
+        calls.append("picker")
+        return str(tmp_path / "chosen.json"), ""
+
+    def review(plan):
+        calls.append("review")
+        return True
+
+    radio.respond = respond
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", pick)
+    monkeypatch.setattr(w.saver, "_confirm_save", review)
+    w.send("scalar", "gain", 31)
+    until(w.saver.save.isEnabled)
+    w.saver.save.click()
+    until(lambda: not w.saver.busy)
+    assert calls == ([] if automatic else ["picker"]) + (["review"] if confirm else [])
+    assert radio.actions.count(SAVE) == 1 and not pending_path().exists()
+    assert tuple(s.payload for s in files.load_bank(w.saver.save_path).presets) == before
+    assert "other six slots unchanged" in w.saver.details.toPlainText()

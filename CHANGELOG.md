@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- USB Protected Save and Demo now recheck the exact backup and single-use preview in the worker immediately before writing.
 - Replaced the Demo bank with seven original, reproducible examples for exploring the editor offline. The owner verified editing, comparison, simulated Save and reset on restart.
 - Added the MIT license, author and project links to the distribution metadata. The installer now includes the license in local builds.
 - Added adaptive application icons and optional Linux desktop integration with a Demo action and automatic KDE icon refresh.

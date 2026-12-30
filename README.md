@@ -44,7 +44,7 @@ KDE receives an icon refresh request when the registration changes. If the icon 
 
 Switching slots can discard live edits. Export a complete bank in Preset Manager first.
 
-Protected Save writes only to the active slot. Before every write, it creates and verifies a backup of the entire bank. The confirmation dialog is on by default. Clearing **Confirm before saving preset** skips only the dialog. The backup and all safety checks remain mandatory.
+Protected Save writes only to the active slot. Before every write, it creates and verifies a backup of the entire bank. The worker rechecks the backup before sending. Keep the backup drive mounted until Save finishes. The confirmation dialog is on by default. Clearing **Confirm before saving preset** skips only the dialog. The backup and all safety checks remain mandatory.
 
 If the result is uncertain, stop and check stored data independently. Never retry blindly. Import and Restore preview stay local. Save As and device restore are unavailable. Bluetooth Save has limited physical coverage.
 

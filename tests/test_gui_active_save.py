@@ -186,7 +186,7 @@ def test_changed_context_or_missing_backup_after_confirmation(setup_save, monkey
         return True
 
     monkeypatch.setattr(m, "_confirm_save", confirm)
-    monkeypatch.setattr(w.worker, "submit_active_save", lambda *a: pytest.fail("Invalid preview submitted"))
+    monkeypatch.setattr(w.worker, "submit_active_save", lambda *a, **kw: pytest.fail("Invalid preview submitted"))
     m.save.click()
     until(lambda: not m.busy)
     assert "stopped before submission" in m.details.toPlainText() and not saves(midi)
@@ -201,7 +201,7 @@ def test_claimed_success_without_addressed_readback_is_uncertain(setup_save, mon
     future = Future()
     future.set_result(ActiveSaveResult("confirmed", "Synthetic response without readback",
                                        response=bytes.fromhex("f0 43 58 70 0b 03 00 00 00 00 00 00 00 00 f7")))
-    monkeypatch.setattr(w.worker, "submit_active_save", lambda plan: future)
+    monkeypatch.setattr(w.worker, "submit_active_save", lambda plan, *, backup: future)
     m.save.click()
     until(lambda: not m.busy)
     assert "partial_unknown" in m.details.toPlainText() and not m.save.isEnabled()
@@ -212,7 +212,7 @@ def test_claimed_success_without_addressed_readback_is_uncertain(setup_save, mon
 @pytest.mark.parametrize("interrupt", ["disconnect", "close"])
 def test_cancel_before_submission(setup_save, monkeypatch, stage, interrupt):
     w, midi, m, path = setup_save
-    monkeypatch.setattr(w.worker, "submit_active_save", lambda *_: pytest.fail("Cancelled plan submitted"))
+    monkeypatch.setattr(w.worker, "submit_active_save", lambda *_, **kw: pytest.fail("Cancelled plan submitted"))
 
     def cancel():
         if interrupt == "disconnect":
@@ -242,9 +242,9 @@ def test_submission_blocks_edits_and_close_until_report(setup_save, monkeypatch)
     submissions = []
     submit = w.worker.submit_active_save
 
-    def count(plan):
+    def count(plan, *, backup):
         submissions.append(plan)
-        return submit(plan)
+        return submit(plan, backup=backup)
 
     def hold(packet):
         original(packet)
@@ -498,7 +498,7 @@ def test_auto_backup_failures(setup_save, tmp_path, monkeypatch, fault):
     w.settings.setValue("save/automatic", True)
     w.settings.setValue("save/directory", str(folder))
     monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *_: pytest.fail("Unexpected picker"))
-    monkeypatch.setattr(w.worker, "submit_active_save", lambda *_: pytest.fail("Unexpected submission"))
+    monkeypatch.setattr(w.worker, "submit_active_save", lambda *_, **kw: pytest.fail("Unexpected submission"))
     export = files.export_bank
     original = b"Keep this file"
 
@@ -570,10 +570,10 @@ def test_save_interaction_matrix(editor, tmp_path, monkeypatch, automatic, confi
         assert not saves(midi)
         return True
 
-    def send(plan):
+    def send(plan, *, backup):
         calls.append("submit")
         assert files.load_bank(m.save_path).slot(0) == plan.stored
-        return submit(plan)
+        return submit(plan, backup=backup)
 
     monkeypatch.setattr(QFileDialog, "getSaveFileName", picker)
     monkeypatch.setattr(m, "_confirm_save", review)
@@ -605,7 +605,7 @@ def test_direct_save_guards(setup_save, monkeypatch, tmp_path, fault):
     w.settings.setValue("save/directory", str(tmp_path))
     monkeypatch.setattr(m, "_confirm_save", lambda *_: pytest.fail("Unexpected confirmation"))
     monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *_: pytest.fail("Unexpected picker"))
-    monkeypatch.setattr(w.worker, "submit_active_save", lambda *_: pytest.fail("Unauthorized submission"))
+    monkeypatch.setattr(w.worker, "submit_active_save", lambda *_, **kw: pytest.fail("Unauthorized submission"))
     prepare = w.worker.prepare_active_save
     load = files.load_bank
     checks = []
@@ -688,3 +688,107 @@ def test_direct_uncertain_with_manager_never_replays(setup_save, monkeypatch):
     m.start()
     read_bank(manager)
     assert not m.needs_read and len(saves(midi)) == 1 and "Offset 0:" in m.details.toPlainText()
+
+
+@pytest.mark.parametrize("fault", ["deleted", "modified", "replaced"])
+def test_backup_lost_after_gui_submission(setup_save, monkeypatch, fault):
+    from threading import Event
+
+    w, midi, saver, path = setup_save
+    w.settings.setValue("save/confirm", False)
+    entered, resume = Event(), Event()
+    dispatch = w.worker._save_command
+
+    def hold(dev, request):
+        if request.plan is not None:
+            entered.set()
+            assert resume.wait(5)
+        dispatch(dev, request)
+
+    monkeypatch.setattr(w.worker, "_save_command", hold)
+    saver.save.click()
+    try:
+        until(entered.is_set)
+        assert saver.submitted and path.exists() and not saves(midi)
+        if fault == "deleted":
+            path.unlink()
+        elif fault == "modified":
+            path.write_bytes(b"invalid")
+        else:
+            other = path.with_suffix(".new")
+            other.write_bytes(path.read_bytes())
+            other.replace(path)
+    finally:
+        resume.set()
+    until(lambda: not saver.busy)
+    report = saver.details.toPlainText()
+    assert "failed_before_send" in report and "No write attempted" in report
+    assert str(path) in report and not saver.needs_read and not saves(midi)
+
+
+@pytest.mark.parametrize("automatic", [False, True])
+@pytest.mark.parametrize("confirm", [False, True])
+def test_fake_usb_backup_policy(qt_app, settings, tmp_path, monkeypatch, automatic, confirm):
+    from contextlib import nullcontext
+    from nux.desktop import Window
+    from nux.gui_session import Session
+    from test_desktop import Trace
+
+    midi = Trace()
+    monkeypatch.setattr(Session, "connection", lambda self: nullcontext(midi))
+    settings.setValue("save/automatic", automatic)
+    settings.setValue("save/confirm", confirm)
+    settings.setValue("save/directory", str(tmp_path))
+    window = Window(False, settings=settings)
+    window.show()
+    calls = []
+
+    def pick(*args):
+        calls.append("picker")
+        return str(tmp_path / "manual.json"), ""
+
+    def review(plan):
+        calls.append("review")
+        assert not saves(midi)
+        return True
+
+    try:
+        window.connection_click()
+        until(lambda: window.confirmed_context() and window.strips["amp"].isEnabled())
+        assert window.worker.kind == "usb"
+        monkeypatch.setattr(QFileDialog, "getSaveFileName", pick)
+        monkeypatch.setattr(window.saver, "_confirm_save", review)
+        before = tuple(midi.bank)
+        window.send("scalar", "gain", 31)
+        until(window.saver.save.isEnabled)
+        window.saver.save.click()
+        until(lambda: not window.saver.busy)
+        assert calls == ([] if automatic else ["picker"]) + (["review"] if confirm else [])
+        assert len(saves(midi)) == 1 and midi.bank[0][27] == 31
+        assert tuple(s.payload for s in files.load_bank(window.saver.save_path).presets) == before
+        assert "confirmed" in window.saver.details.toPlainText()
+    finally:
+        window.close()
+        until(lambda: not window.worker)
+
+
+@pytest.mark.parametrize("fault", ["fsync", "link", "permission", "space", "missing parent"])
+def test_backup_publication_failure_stops_save(setup_save, monkeypatch, fault):
+    import errno
+    import os
+
+    w, midi, saver, path = setup_save
+    errors = {"fsync": errno.EIO, "link": errno.EOPNOTSUPP,
+              "permission": errno.EACCES, "space": errno.ENOSPC}
+    if fault == "missing parent":
+        path = path.parent / "absent" / "new.json"
+        monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *args: (str(path), ""))
+    else:
+        def fail(*args):
+            raise OSError(errors[fault], os.strerror(errors[fault]))
+        monkeypatch.setattr(os, "fsync" if fault == "fsync" else "link", fail)
+    monkeypatch.setattr(saver, "_confirm_save", lambda *_: pytest.fail("Unexpected confirmation"))
+    saver.save.click()
+    until(lambda: not saver.busy)
+    assert not saves(midi) and not path.exists()
+    assert "Backup failed before submission" in saver.details.toPlainText()

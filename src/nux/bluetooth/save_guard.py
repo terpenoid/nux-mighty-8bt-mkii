@@ -1,37 +1,17 @@
 """A verified pre-Save bank and durable exclusion until full confirmation."""
-from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
 
-from .. import files
-from ..preset_save import PresetSavePlan
+from ..save_backup import VerifiedCopy as BankCopy, sync_directory as _sync_directory
 
 
 def pending_path():
     return Path.home() / ".local/state/nux-controller/bluetooth-save.pending"
 
 
-def _sync_directory(path):
-    directory = os.open(path, os.O_DIRECTORY)
-    try:
-        os.fsync(directory)
-    finally:
-        os.close(directory)
-
-
-@dataclass(frozen=True)
-class VerifiedCopy:
-    path: Path
-    document: files.BankDocument
-    contents: bytes
-    plan: PresetSavePlan
-
-    def verify(self, plan):
-        if (self.plan is not plan or self.path.read_bytes() != self.contents
-                or files.load_bank(self.path) != self.document
-                or files.BankDocument.from_read(plan.bank).presets != self.document.presets):
-            raise ValueError("Pre-Save backup changed or belongs to another preview")
+class VerifiedCopy(BankCopy):
+    """Bluetooth additionally reserves the operation until full bank confirmation."""
 
     def _record(self):
         context = self.plan.intent.context

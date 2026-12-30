@@ -151,3 +151,11 @@ applies only to example design. Patch Level uses offset 84. Inactive fields,
 unknown bytes and the final byte at 127 stay zero as simulation padding.
 Save transmits offsets 0–126 and checks that the tail is unchanged. These choices
 establish neither hardware defaults nor the sound of the examples.
+
+## Protected Save tests
+
+Use only fake endpoints or Demo. Run `python -m pytest tests/test_usb_save_backup.py tests/test_active_save.py tests/test_gui_active_save.py tests/test_gui_protected_save.py tests/test_bluetooth_protected_save.py` in the isolated test environment above. Verify the actual outgoing packets, including zero Save packets on preflight failure.
+
+A queued submission whose Future is successfully cancelled consumes its matching preview when dequeued and performs no I/O. A full queue rejects submission before acceptance. Once running, Future cancellation is refused. Session stop and revision checks still guard the send boundary. A stop after the final check can race transmission. Treat a failed attempt as uncertain. No retry or rollback is scheduled.
+
+A backup is synchronized and checked against the same file descriptor snapshot. The pathname is checked again after pending input. This narrows replacement races but cannot lock external writers or make filesystem checks atomic with MIDI transmission. The containing directory sync does not guarantee durability of newly created ancestor directories. Ordinary manual Export retains its existing publication behavior.

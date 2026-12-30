@@ -11,7 +11,7 @@ The first public release is under a feature freeze. Focus on safety, compatibili
 - 3.11.5 KDE Desktop Integration — **COMPLETE**. The offline regression suite passed all 1,901 tests. The owner accepted desktop integration on KDE Plasma Wayland.
 - 3.11.6 Licensing, Provenance & Attribution — **COMPLETE**. The owner accepted MIT licensing, attribution and the provenance review for the current product.
 - 3.11.6.1 Original Demo Preset Bank — **COMPLETE**. All 1,914 offline tests passed. The owner verified all seven examples, editing with sliders and knobs, bank reading, comparison, simulated Save and reset on restart.
-- 3.11.7 Protected Save Hardening — **PLANNED**
+- 3.11.7 Protected Save Hardening — **COMPLETE**. All 1,954 offline tests passed. Physical device acceptance remains scheduled for 3.11.9.
 - 3.11.8 Bluetooth Save Recovery — **PLANNED**
 - 3.11.9 Physical Device Acceptance — **PLANNED**
 - 3.11.10 Clean Linux Installation & Compatibility — **PLANNED**
@@ -25,7 +25,11 @@ normalize sdist owner metadata. Review the setuptools package discovery warning
 for `nux.icons` and investigate the isolated `Drum context changed` message
 during GUI shutdown.
 
-Before release review SAVE-01 and SAVE-02 together. Trace USB authorization from GUI backup verification to worker submission and evaluate enforcing verified copy identity and single use at the worker boundary.
+In Demo mode the owner verified automatic and manual backups, both confirmation settings, cancellation, comparison before and after Save, retention of unsaved edits after a backup failure and restoration of the example bank on restart.
+
+- SAVE-01 — **ACCEPTED**. The USB worker requires a verified full-bank backup for every changed plan.
+- SAVE-02 — **ACCEPTED**. The exact file and bank are bound to a single issued preview, including cancellation and failed rechecks.
+- Bluetooth reservation recovery remains planned for 3.11.8. Physical acceptance remains separate.
 
 ## Phase map
 

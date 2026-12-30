@@ -4,6 +4,7 @@ from typing import Literal
 
 from . import protocol
 from .models import StoredPreset
+from .save_backup import UsbBackup
 from .preset_save import SaveBaseline, recheck_save
 from .preset_reads import ByteDifference, PresetComparison, compare_bytes
 
@@ -57,8 +58,8 @@ def _send_rechecked(dev, plan, check_context, *, backup=None):
         # Observed on indices 0 and 1. Require the matching echo and exact tail.
         expected = protocol.PREFIX + bytes((0x75, 3, 0x30, index)) + bytes(6) + b"\xf7"
     else:
-        if backup is not None:
-            raise ValueError("Protected Save requires the Bluetooth transport")
+        if type(backup) is not UsbBackup or dev.last_live != plan.live:
+            raise ValueError("Missing USB backup or stale LIVE")
         packet = protocol.PREFIX + bytes((11, 1, index)) + plan.live.payload[:127] + b"\xf7"
         expected = protocol.PREFIX + bytes((11, 3, index)) + bytes(7) + b"\xf7"
 
@@ -78,6 +79,17 @@ def _send_rechecked(dev, plan, check_context, *, backup=None):
 
     try:
         if bluetooth is None:
+            # Disk failures are local preflight failures, not transport disconnects.
+            try:
+                backup.verify(plan, sync=True)
+            except OSError as exc:
+                raise ValueError(f"Cannot verify or sync pre-Save backup: {exc}") from exc
+            dev.drain_pending()
+            try:
+                backup.check_path()
+            except OSError as exc:
+                raise ValueError(f"Pre-Save backup unavailable: {exc}") from exc
+            check_context()
             send_status = "raised"
             dev.transport.send(packet)
             send_status = "returned"

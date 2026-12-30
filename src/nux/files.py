@@ -126,7 +126,12 @@ def _now():
 
 def load_bank(path):
     """Load a typed bank or the original untyped backup envelope."""
-    obj = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_unique_fields)
+    return parse_bank(Path(path).read_bytes())
+
+
+def parse_bank(data):
+    """Decode a single immutable file snapshot using the import validation rules."""
+    obj = json.loads(data.decode("utf-8"), object_pairs_hook=_unique_fields)
     _version_one(obj)
     legacy = "kind" not in obj
     if legacy:

@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 from . import files, gui_theme as theme
 from .gui_save_settings import BackupPolicy
 from .bluetooth.save_guard import VerifiedCopy, pending_path
+from .save_backup import UsbBackup, publish_bank
 from .preset_reads import BankSlot, PresetBank
 from .preset_preview import format_changes
 
@@ -260,7 +261,6 @@ class ActivePresetSaveController(QObject):
         self.raw_diff = tuple(
             f"Offset {d.offset}: {d.stored_raw} → {d.live_raw}" for d in plan.differences
         )
-        backup = files.BankDocument.from_read(plan.bank)
         suggested = datetime.now().strftime("preset-bank-%Y%m%d-%H%M%S-%f")
         self.status.setText("Creating backup…")
         try:
@@ -273,17 +273,17 @@ class ActivePresetSaveController(QObject):
                     self._finish("Save cancelled.", "Backup cancelled. Save was not submitted.", theme.SECONDARY)
                     return
             self._check_save_context()
-            files.export_bank(backup, path)
+            if self.bluetooth:
+                document, contents = publish_bank(Path(path), plan)
+                verified = VerifiedCopy(Path(path), document, contents, plan)
+            else:
+                verified = UsbBackup(Path(path), plan)
             self.save_path = path
-            contents = Path(path).read_bytes()
-            if files.load_bank(path) != backup:
-                raise ValueError("Reopened backup differs from the device bank")
         except (OSError, ValueError) as exc:
             if self.cancelled:
                 raise
             self._finish("Backup failed. Save stopped.", f"Backup failed before submission: {exc}")
             return
-        verified = VerifiedCopy(Path(path), backup, contents, plan) if self.bluetooth else None
         if self.policy.confirm:
             self._check_save_context()
             self.status.setText("Waiting for confirmation…")
@@ -291,12 +291,12 @@ class ActivePresetSaveController(QObject):
                 self._finish("Save cancelled.", f"Save cancelled. Local backup: {path}", theme.SECONDARY)
                 return
         self._check_save_context()
-        if files.load_bank(path) != backup or Path(path).read_bytes() != contents:
+        if files.load_bank(path) != verified.document or Path(path).read_bytes() != verified.contents:
             raise ValueError("Backup changed before submission")
         self._check_save_context()
         self.save_plan = plan
         worker = self.window.worker
-        future = worker.submit_active_save(plan, backup=verified) if verified else worker.submit_active_save(plan)
+        future = worker.submit_active_save(plan, backup=verified)
         self.action = "submit"
         if self.window.manager:
             self.window.manager.invalidate_bank()
@@ -347,4 +347,5 @@ class ActivePresetSaveController(QObject):
         elif status == "partial_unknown":
             self._uncertain(self.save_report)
         else:
-            self._finish("Save stopped before sending.", self.save_report)
+            self._finish("Save stopped before sending.", self.save_report +
+                         "\nNo write attempted. Check the cause and prepare a new Save.")

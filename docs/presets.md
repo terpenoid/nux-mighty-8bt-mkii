@@ -8,7 +8,14 @@ Check the session, active slot, live changes and backup destination. Protected S
 
 The plan binds fresh LIVE and bank data to the active session and slot. Rechecking the baseline precedes transmission. Plans are single-use. Offset 127 must remain unchanged. There is no arbitrary destination, Save As, rollback or retry.
 
-USB sends 127 bytes and checks stored readback. Backup verification takes place in the GUI workflow. The Bluetooth worker additionally checks a VerifiedCopy, creates a persistent reservation, checks the indexed reply, reads the stored slot independently and checks the bank including all six other slots. See [wire details](protocol.md).
+For USB and Demo, the worker requires a new backup bound to the exact preview. After rereading the bank and comparing LIVE with the addressed slot, it syncs the file and its containing directory. It checks the file identity, exact bytes and all seven stored snapshots again before sending. Bluetooth uses the same content checks plus its own persistent reservation. See [wire details](protocol.md).
+
+Choose a mounted, writable destination with space for a complete bank. Publication uses a temporary file, file sync and a hard link that cannot replace an existing destination. If publication, reopening or required synchronization fails, Save stops. Check the selected location and any file left there before preparing a new Save. There is no automatic fallback directory. Keep external storage connected. Verification cannot prevent subsequent replacement, removal, media failure or power loss. A backup supports investigation and manual recovery planning. It does not restore the device.
+
+- `no_changes` requires no backup or write.
+- `failed_before_send` means no write was attempted. Correct the cause and prepare a new preview.
+- `partial_unknown` means a write may have occurred. Follow the instructions below.
+- `confirmed` requires the expected response and an independent matching read of all 128 bytes at the addressed slot. Bluetooth also checks all six other slots. The subsequent USB bank refresh is separate. Readback does not establish retention after power loss.
 
 USB physical evidence includes slot 6. Bluetooth slots 1 and 2 were independently confirmed after initial uncertain results. The revised parser, repeat operations and slots 3–7 have offline coverage only.
 

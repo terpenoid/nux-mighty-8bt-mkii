@@ -30,6 +30,8 @@ Evidence IDs identify model menu, followup, controls, scalar trials, mapping che
 
 ## Protected Save frames
 
+The serialized worker consumes the exact issued plan, checks the session, revision and active slot and rereads the complete bank and LIVE comparison. A changed USB plan requires a matching published copy. After final backup verification the worker drains pending MIDI input, checks the path and context and sends without another bank read. Demo follows the USB authorization path in memory. Bluetooth retains its own transport checks and reservation.
+
 USB `0B 01 ii` plus LIVE bytes 0–126 expects `0B 03 ii` plus seven zero bytes. Bluetooth `75 01 30 ii` expects `75 03 30 ii` plus six zero bytes. One matching `B0 7F ii` is optional during the Bluetooth response window. This OBSERVED CC127 has unknown semantics. It neither confirms Save nor identifies payload offset 127. Reject conflicts. Require independent readback and [Save guards](presets.md).
 
 ## Drum and tuner

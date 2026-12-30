@@ -8,6 +8,7 @@ pytest.importorskip("PySide6.QtCore")
 from nux import protocol
 from nux.demo import DemoTransport
 from nux.gui_session import Session
+from nux.save_backup import UsbBackup
 
 
 class Endpoint(DemoTransport):
@@ -71,13 +72,14 @@ def rig():
         assert worker.wait(3000)
 
 
-def test_exact_packet_and_addressed_confirmation(rig):
+def test_exact_packet_and_addressed_confirmation(rig, tmp_path):
     worker, midi = rig
     before = midi.bank.copy()
     plan = worker.prepare_active_save(6).result(3)
+    backup = UsbBackup(tmp_path / "bank.json", plan)
     assert not midi.saves
     midi.sent.clear()
-    result = worker.submit_active_save(plan).result(3)
+    result = worker.submit_active_save(plan, backup=backup).result(3)
     packet = bytes.fromhex("f0 43 58 70 0b 01 05") + bytes(midi.payload[:127]) + b"\xf7"
     assert len(packet) == 135
     assert midi.sent == [protocol.stored_request(i) for i in range(7)] + [
@@ -87,17 +89,18 @@ def test_exact_packet_and_addressed_confirmation(rig):
     assert result.send_status == "returned" and result.usb_out_completion is None
     assert result.readback.payload == plan.live.payload and result.differences == ()
     assert [i for i in range(7) if before[i] != midi.bank[i]] == [5]
-    assert worker.submit_active_save(plan).result(3).status == "failed_before_send"
+    assert worker.submit_active_save(plan, backup=backup).result(3).status == "failed_before_send"
     assert midi.saves == [packet]
 
 
 @pytest.mark.parametrize("fault", ["wrong slot", "wrong format", "wrong length", "out",
                                    "timeout", "disconnect", "missing readback", "mismatch", "post context"])
-def test_uncertain_attempt_is_never_repeated(rig, fault):
+def test_uncertain_attempt_is_never_repeated(rig, fault, tmp_path):
     worker, midi = rig
     plan = worker.prepare_active_save(6).result(3)
+    backup = UsbBackup(tmp_path / "bank.json", plan)
     midi.fault = fault
-    result = worker.submit_active_save(plan).result(3)
+    result = worker.submit_active_save(plan, backup=backup).result(3)
     assert result.status == "partial_unknown" and result.reason
     if fault in ("wrong slot", "wrong format", "wrong length", "mismatch", "post context"):
         assert result.response == midi.reply and result.readback is not None
@@ -108,20 +111,21 @@ def test_uncertain_attempt_is_never_repeated(rig, fault):
     if result.session_lost:
         assert worker.wait(3000)
         with pytest.raises(RuntimeError):
-            worker.submit_active_save(plan)
+            worker.submit_active_save(plan, backup=backup)
     else:
-        assert worker.submit_active_save(plan).result(3).status == "failed_before_send"
+        assert worker.submit_active_save(plan, backup=backup).result(3).status == "failed_before_send"
     assert len(midi.saves) == 1
     assert all(p == protocol.LIVE_REQUEST or p[4:6] in (b"\x0b\x02", b"\x0b\x01") for p in midi.sent)
 
 
 @pytest.mark.parametrize("fault", ["last byte", "source", "target", "active", "revision",
                                    "other session", "missing target", "foreign plan"])
-def test_rejected_before_send(rig, fault):
+def test_rejected_before_send(rig, fault, tmp_path):
     worker, midi = rig
     if fault == "last byte":
         midi.payload[127] ^= 1
     plan = worker.prepare_active_save(6).result(3)
+    backup = UsbBackup(tmp_path / "bank.json", plan)
     if fault == "source":
         midi.payload[126] ^= 1
     if fault == "target":
@@ -135,7 +139,7 @@ def test_rejected_before_send(rig, fault):
     if fault == "foreign plan":
         plan = replace(plan)
     midi.fault = fault
-    result = worker.submit_active_save(plan).result(3)
+    result = worker.submit_active_save(plan, backup=backup).result(3)
     assert result.status == "failed_before_send" and result.send_status == "not_attempted"
     if fault == "last byte":
         assert "127" in result.reason
@@ -154,7 +158,7 @@ def test_no_changes_and_inactive_target(rig):
 
 
 @pytest.mark.parametrize("side", ["live", "stored"])
-def test_each_changed_byte_invalidates_the_issued_plan(side):
+def test_each_changed_byte_invalidates_the_issued_plan(side, tmp_path):
     from nux.device import Device
     from nux.executor import SessionExecutor
 
@@ -175,14 +179,15 @@ def test_each_changed_byte_invalidates_the_issued_plan(side):
             raw = bytearray(midi.bank[5])
             raw[offset] ^= 2
             midi.bank[5] = bytes(raw)
-        result = dispatch(worker.submit_active_save(plan))
+        result = dispatch(worker.submit_active_save(plan, backup=UsbBackup(tmp_path / f"{offset}.json", plan)))
         assert result.status == "failed_before_send", (side, offset)
     assert not midi.saves
 
 
-def test_ordinary_worker_operations_cannot_submit_or_reuse_save(rig):
+def test_ordinary_worker_operations_cannot_submit_or_reuse_save(rig, tmp_path):
     worker, midi = rig
     plan = worker.prepare_active_save(6).result(3)
+    backup = UsbBackup(tmp_path / "bank.json", plan)
     with pytest.raises(TypeError):
         worker.submit_plan(plan)
     assert worker.request_stored_bank().result(3).status == "complete"
@@ -195,15 +200,16 @@ def test_ordinary_worker_operations_cannot_submit_or_reuse_save(rig):
     while midi.payload[27] != target:
         assert monotonic() < deadline
         sleep(.005)
-    assert worker.submit_active_save(plan).result(3).status == "failed_before_send"
+    assert worker.submit_active_save(plan, backup=backup).result(3).status == "failed_before_send"
     assert not midi.saves
 
 
-def test_pc_after_successful_recheck_blocks_save(rig, monkeypatch):
+def test_pc_after_successful_recheck_blocks_save(rig, monkeypatch, tmp_path):
     from nux import gui_session
 
     worker, midi = rig
     plan = worker.prepare_active_save(6).result(3)
+    backup = UsbBackup(tmp_path / "bank.json", plan)
     recheck = gui_session.recheck_save
 
     def change_after_recheck(*args):
@@ -212,6 +218,6 @@ def test_pc_after_successful_recheck_blocks_save(rig, monkeypatch):
         midi.queue.append(protocol.program_change(4))
 
     monkeypatch.setattr(gui_session, "recheck_save", change_after_recheck)
-    result = worker.submit_active_save(plan).result(3)
+    result = worker.submit_active_save(plan, backup=backup).result(3)
     assert result.status == "failed_before_send" and result.send_status == "not_attempted"
     assert "context changed" in result.reason and not midi.saves
