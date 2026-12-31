@@ -1,14 +1,16 @@
 # Playing with Mighty Controller
 
+[Quick start](../README.md#quick-start) · [Presets and Save](presets.md) · [Drum Machine](#drum-machine) · [Tempo Trainer](#planning-a-run) · [Tuners](#tuners) · [CLI](#diagnostics)
+
 ## Connect and recover
 
-Explore the editor in Demo without connecting a device. Its seven original examples run silently in memory. Simulated Save changes only this session. Restart Demo to restore the examples. The bank is for interface practice, not a factory backup or a set of patches for hardware.
+Explore the editor in Demo without connecting a device. Its seven original examples run silently in memory. Simulated Save changes the bank for this session. Local backup files and saved profile settings can persist. Restart Demo to restore the examples. The bank is for interface practice, not a factory backup or a set of patches for hardware.
 
 In hardware mode open Connection Settings. Use USB MIDI with matching input and output, or power the radio and select the intended Bluetooth MIDI peer. Enable auto-connect only for a known setup. Start with a low listening level. Connecting reads state without sending control changes. Wait for a confirmed snapshot before editing.
 
 If USB is missing, check the data cable, ALSA sequencer permissions and competing MIDI clients. For Bluetooth check the BlueZ MIDI service, system D-Bus, system Python bindings and ALSA sequencer client availability. Rediscover a peer whose address changed. Bluetooth MIDI carries control data only. Audio streaming is outside this connection.
 
-After loss, controls may remain unavailable until a fresh session reads LIVE. Check the selected peer before reconnecting. Recovery does not replay writes. After interrupted Save follow [the uncertainty procedure](presets.md). Use `nux-gui --reset-window-geometry` to recover an off-screen rack or drum window.
+After loss, controls may remain unavailable until a fresh session reads LIVE. Check the selected peer before reconnecting. Recovery does not replay writes. After interrupted Save follow [the uncertainty procedure](presets.md). From the project folder use `./run.sh --reset-window-geometry` to recover an off-screen rack or drum window.
 
 | Feature | USB | Bluetooth MIDI | Demo |
 |---|---|---|---|
@@ -37,7 +39,7 @@ After loss, controls may remain unavailable until a fresh session reads LIVE. Ch
 
 ## Guitar editor
 
-Select a numbered preset and wait for the confirmed slot indicator. Modified tracks the difference from stored sound. Enable or bypass a block, choose a named model, then use sliders or knobs. Physical changes can trigger refresh. Wait for it before editing the same field.
+Select a numbered preset and wait for the confirmed slot indicator. The **Unsaved changes** indicator shows that LIVE differs from the stored preset. Enable or bypass a block, choose a named model, then use sliders or knobs. Physical changes can trigger refresh. Wait for it before editing the same field.
 
 Direct applies a planned transition immediately. Interactive lets you review it first. Choose whether to remember settings, preserve compatible values or load model defaults. Parameter Memory can be per preset, global per model or session-only. Set User Defaults for preferred starting values. AMP/IR pairing can recall cabinets and their three values. Check automatic IR changes separately. An incompatible scalar may be corrected with a reviewed fallback during an explicit GUI switch. A partial change calls for a fresh read before continuing.
 
@@ -47,7 +49,16 @@ Play a single clean note. Native uses incoming MIDI. It works on Bluetooth witho
 
 ## Diagnostics
 
-From an activated environment use `nux drum list` and `nux parameter list amp --model Hiwire` offline. `nux analyze usbmon --help` describes local text capture decoding. `nux research` is an advanced **USB hardware read** session. Use state, baseline, diff and watch to observe changes, stop to end watching and quit to exit. Its save command stores a local file only.
+After installation, try these offline commands in the project folder.
+
+```sh
+.venv-app/bin/nux --help
+.venv-app/bin/nux model list amp
+.venv-app/bin/nux parameter list amp --model Hiwire
+.venv-app/bin/nux drum list
+```
+
+Use `.venv-app/bin/nux` wherever the documentation says `nux` unless you activated an environment. `nux analyze usbmon --help` describes local text capture decoding. `nux research` is an advanced **USB hardware read** session. Use state, baseline, diff and watch to observe changes, stop to end watching and quit to exit. Its save command stores a local file only.
 
 The product CLI rejects `--experimental`. Use named operations shown by `nux --help`. Block enable/disable and model selection create unique JSONL journals in `$XDG_STATE_HOME/nux-controller/logs/` (absolute root only, otherwise `~/.local/state/nux-controller/logs/`). Use `--log FILE` on commands offering it to choose a new private file. Ensure the directory is writable. Existing files are protected. Failure to open a required journal prevents the write. Keep diagnostic data private.
 

@@ -19,11 +19,11 @@ The first public release is under a feature freeze. New features remain in the b
 - 3.11.10 Linux Installation Review & Polish — **COMPLETE**. All 2,017 offline tests passed.
   - 3.11.10.1 Environment Audit & Clean Installation Planning — **COMPLETE**
   - 3.11.10.2 Installation Polish & Scope Consolidation — **COMPLETE**. The owner narrowed acceptance to the tested setup, installation guidance and diagnostics.
-- 3.11.11 Public Documentation, Screenshots & Support — **NEXT / PLANNED**. Present implemented features, screenshots, known limitations and support scope in the public README.
-- 3.11.12 Release Candidate & Packaging — **PLANNED**. Decide the version and dependency policy, update the changelog and check the candidate, license, attribution and privacy of the files selected for publication.
-- 3.11.13 Final Acceptance & Public Release — **PLANNED**. After owner approval, publish the reviewed candidate in a separate public repository. Keep the development repository private.
+- 3.11.11 Public Presentation and Documentation — **COMPLETE**. Both READMEs cover the editor, Demo, setup, limitations and preset safety. The screenshots show the production interface with Demo data and synthetic inputs for Audio and Combo Tuner.
+- 3.11.12 Release Candidate & Final Review — **NEXT**. Set the approved version, update the changelog, review public content, privacy, licensing and attribution, prepare release notes, review the full Git history and run final regression.
+- 3.11.13 Public GitHub Publication — **PLANNED**. With final owner approval, make the existing repository public, tag the approved commit and publish a GitHub Release. Preserve main, origin and the complete Git history.
 
-For source distributions, normalize owner metadata. Retain the `nux.icons` setuptools warning and the isolated `Drum context changed` shutdown message for review.
+The first publication is source-only, with GitHub Download ZIP and `install.sh`. No PyPI upload, wheel or sdist distribution, AppImage, DEB or CI/CD is planned. Retain sdist owner metadata and the `nux.icons` setuptools warning for future packaging work. The isolated `Drum context changed` shutdown message remains for review.
 
 In Demo mode the owner verified automatic and manual backups, both confirmation settings, cancellation, comparison before and after Save, retention of unsaved edits after a backup failure and restoration of the example bank on restart.
 
@@ -55,7 +55,7 @@ In Demo mode the owner verified automatic and manual backups, both confirmation 
 
 ## Phase 3.11 Release Preparation and GitHub Integration
 
-The remaining work is listed in 3.11.11–3.11.13 above. Keep the owner's daily workflow on the development checkout.
+The remaining work is listed in 3.11.12–3.11.13 above. Keep the owner's daily workflow on the development checkout.
 
 - **KDE integration.** Developer and end-user launchers share a stable
   application ID and a Launch Demo Mode action. Small window icons use F1b.
