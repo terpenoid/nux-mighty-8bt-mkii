@@ -11,10 +11,10 @@ The first public release is under a feature freeze. Focus on safety, compatibili
 - 3.11.5 KDE Desktop Integration — **COMPLETE**. The offline regression suite passed all 1,901 tests. The owner accepted desktop integration on KDE Plasma Wayland.
 - 3.11.6 Licensing, Provenance & Attribution — **COMPLETE**. The owner accepted MIT licensing, attribution and the provenance review for the current product.
 - 3.11.6.1 Original Demo Preset Bank — **COMPLETE**. All 1,914 offline tests passed. The owner verified all seven examples, editing with sliders and knobs, bank reading, comparison, simulated Save and reset on restart.
-- 3.11.7 Protected Save Hardening — **COMPLETE**. All 1,954 offline tests passed. Physical device acceptance remains scheduled for 3.11.9.
+- 3.11.7 Protected Save Hardening — **COMPLETE**. All 1,954 offline tests passed.
 - 3.11.8 Bluetooth Save Recovery & Cross-Transport Protection — **COMPLETE**
-- 3.11.9 Physical Device Acceptance — **PLANNED / NEXT**. Awaiting owner authorization.
-- 3.11.10 Clean Linux Installation & Compatibility — **PLANNED**
+- 3.11.9 Physical Device Acceptance — **COMPLETE**. One amplifier passed bank and LIVE checks, read-only recovery review, representative controls, Protected Save on both transports, cross-transport verification and final bank retention after power cycling.
+- 3.11.10 Clean Linux Installation & Compatibility — **PLANNED / NEXT**
 - 3.11.11 Public Documentation, Screenshots & Support — **PLANNED**
 - 3.11.12 Release Candidate & Packaging — **PLANNED**
 - 3.11.13 Final Acceptance & Public Release — **PLANNED**
@@ -28,8 +28,12 @@ during GUI shutdown.
 In Demo mode the owner verified automatic and manual backups, both confirmation settings, cancellation, comparison before and after Save, retention of unsaved edits after a backup failure and restoration of the example bank on restart.
 
 - SAVE-01 — **ACCEPTED**. The USB worker requires a verified full-bank backup for every changed plan.
-- SAVE-02 — **ACCEPTED**. The exact file and bank are bound to a single issued preview, including cancellation and failed rechecks.
-- R03 — **ACCEPTED** for implementation, offline regression and owner acceptance of simulated recovery. Physical recovery acceptance remains scheduled for 3.11.9.
+- SAVE-02 — **ACCEPTED**. Cancelling the dialog leaves the backup and submits nothing. A new preview supersedes the previous plan. The worker consumes a submitted plan even if revalidation fails.
+- R02 — **ACCEPTED** for active-slot Save with a verified backup bound to a single-use plan (SAVE-01 and SAVE-02).
+- R03 — **ACCEPTED** for read-only review and cross-transport blocking. Both links verified the original-bank match and retained hold using isolated synthetic operations. Interrupted physical writes, historical delivery and automatic device identity remain outside this evidence.
+- R04 — **OPEN**. [Physical Save coverage](presets.md#saving-the-active-slot) remains limited. Repeated writes per transport and Bluetooth slots 3–7 need separate authorization for hardware checks.
+- R05 — **OPEN** for clean installation and interpreter compatibility in 3.11.10.
+- R06–R09 — **OPEN** for archive metadata, release policy, support and privacy guidance, and remaining roadmap references.
 
 ## Phase map
 
@@ -95,8 +99,8 @@ two functions can coexist. Drum commands confer no Looper permissions.
 
 ## Bluetooth backlog
 
-- **Physical recovery acceptance (3.11.9).** Verify the implemented read-only review on both transports with isolated synthetic records. Preserve historical uncertainty.
-- **Future Save protection.** Consider persistent USB recovery and extended USB post-Save bank verification after physical acceptance. Investigate reliable cross-transport device identity and optional filesystem UUID binding.
+- Investigate unsolicited MIDI events during USB connection (low priority, non-blocking).
+- **Future Save protection.** Consider persistent USB recovery and extended USB post-Save bank verification. Investigate reliable cross-transport device identity and optional filesystem UUID binding.
 - **Recovery tools.** Consider an advanced Recovery Manager and recovery archive management if operational needs justify them.
 - **Connection reliability.** Retain the unexplained BlueZ connection
   aborts and the two initial parameter-session failures

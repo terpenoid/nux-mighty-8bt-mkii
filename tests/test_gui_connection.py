@@ -70,6 +70,28 @@ def change_setting(w, enabled, accept=True):
     dialog.accept() if accept else dialog.reject()
 
 
+def test_usb_startup_program_notice_refreshes_from_live(backend, settings, qt_app, monkeypatch):
+    midi = backend.midi
+    send = midi.send
+
+    def send_with_notice(packet):
+        if packet == protocol.LIVE_REQUEST and not midi.sent:
+            midi.queue.append(protocol.program_change(4))
+        send(packet)
+
+    monkeypatch.setattr(midi, "send", send_with_notice)
+    settings.setValue(KEY, True)
+    w = Window(settings=settings)
+    w.show()
+    try:
+        until(lambda: midi.sent.count(protocol.LIVE_REQUEST) >= 2 and w.confirmed_context())
+        assert w.worker.pc_serial == 1
+        assert w.confirmed.index == 0
+        assert midi.sent == [protocol.LIVE_REQUEST, protocol.stored_request(0), protocol.LIVE_REQUEST]
+    finally:
+        w.close()
+
+
 def test_connection_setting_applies_only_next_launch(backend, settings, qt_app):
     w = Window(settings=settings)
     w.show()

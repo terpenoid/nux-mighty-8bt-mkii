@@ -17,7 +17,9 @@ Choose a mounted, writable destination with space for a complete bank. Publicati
 - `partial_unknown` means a write may have occurred. Follow the instructions below.
 - `confirmed` requires the expected response and an independent matching read of all 128 bytes at the addressed slot. Bluetooth also checks all six other slots. The subsequent USB bank refresh is separate. Readback does not establish retention after power loss.
 
-USB physical evidence includes slot 6. Bluetooth slots 1 and 2 were independently confirmed after initial uncertain results. The revised parser, repeat operations and slots 3–7 have offline coverage only.
+Physical coverage is limited to one amplifier. USB evidence covers slots 1 and 6. The current Bluetooth reply parser is confirmed on slot 1. Slot 2 has independent Bluetooth Save readback after an uncertain result. Repeated saves on the same transport and Bluetooth slots 3–7 have offline coverage only.
+
+For slot 1, the entire bank matched the expected data over the other transport after each Save. All 896 bytes of the final bank matched after power cycling. Retention of the intermediate edit across power loss remains untested. Other devices and firmware versions may differ.
 
 ## Uncertain result
 

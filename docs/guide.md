@@ -27,7 +27,8 @@ After loss, controls may remain unavailable until a fresh session reads LIVE. Ch
 | Preset Manager | Supported | Read, activate, export | Local bank |
 | Compare | Active slot | Clean and modified verified | Simulated |
 | Full Backup | Seven stored presets | 896 bytes matched USB | Local export |
-| Protected Save | Active only, USB trial on slot 6 | Active 1–7 without USB, slots 1 and 2 verified independently, slots 3–7, revised parser and repeated operations offline only | Memory only |
+| [Protected Save](presets.md#saving-the-active-slot) | Active only, limited physical coverage on slots 1 and 6 | Active only with USB disconnected, current parser confirmed on slot 1, independent slot 2 readback, limited coverage | Memory only |
+| Guided Bluetooth Save recovery | Read-only review, manual identity check | Read-only review with peer hint | No physical verification |
 | Drum Machine | Supported | Stopped edits and playback verified | Simulated |
 | Tempo Trainer | Supported | Linear and Step verified | Simulated |
 | Native Tuner | USB MIDI verified | Verified without USB | No native detector |

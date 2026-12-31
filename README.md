@@ -46,7 +46,7 @@ Switching slots can discard live edits. Export a complete bank in Preset Manager
 
 Protected Save writes only to the active slot. Before every write, it creates and verifies a backup of the entire bank. The worker rechecks the backup before sending. Keep the backup drive mounted until Save finishes. For automatic backups, Demo and real Save can create their own subfolders inside an existing custom folder. If the folder is unavailable, saving stops and your LIVE edits remain. Only the default backup root is created automatically. The confirmation dialog is on by default. Clearing **Confirm before saving preset** skips only the dialog. The backup and all safety checks remain mandatory.
 
-If the result is uncertain, stop and check stored data independently. Never retry blindly. Import and Restore preview stay local. Save As and device restore are unavailable. Bluetooth Save has limited physical coverage.
+If the result is uncertain, stop and check stored data independently. Never retry blindly. Import and Restore preview stay local. Save As and device restore are unavailable. USB and Bluetooth [Protected Save](docs/presets.md#saving-the-active-slot) require a verified bank backup before writing and stored readback for confirmation. Physical coverage is limited to one amplifier.
 
 An interrupted Bluetooth Save puts both Bluetooth and USB preset saving on hold. Choose **Review…** now or later in **Preset Manager**. You can still read, compare, export and edit. Editing or selecting presets can change LIVE. Demo, Drum Machine, Tempo Trainer and Tuner remain available.
 
