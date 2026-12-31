@@ -4,7 +4,7 @@ Phase 3.11 remains **IN PROGRESS**.
 
 Mighty Controller is a personal project. Practical features, safe operation and preserving user data on the owner's tested setup come first. The owner plans to share the source publicly without guaranteeing support across other environments.
 
-The first public release is under a feature freeze. New features remain in the backlog. `v0.2.0` is the provisional release candidate. The package version remains `0.1.0`.
+The first public release is under a feature freeze. New features remain in the backlog. The owner selected package version `0.2.0` and the future tag `v0.2.0`. The repository remains private pending approval.
 
 - 3.11.1 Project Audit & Product Separation — **COMPLETE**
 - 3.11.2 Local Archival & Recovery Verification — **COMPLETE**
@@ -20,20 +20,24 @@ The first public release is under a feature freeze. New features remain in the b
   - 3.11.10.1 Environment Audit & Clean Installation Planning — **COMPLETE**
   - 3.11.10.2 Installation Polish & Scope Consolidation — **COMPLETE**. The owner narrowed acceptance to the tested setup, installation guidance and diagnostics.
 - 3.11.11 Public Presentation and Documentation — **COMPLETE**. Both READMEs cover the editor, Demo, setup, limitations and preset safety. The screenshots show the production interface with Demo data and synthetic inputs for Audio and Combo Tuner.
-- 3.11.12 Release Candidate & Final Review — **NEXT**. Set the approved version, update the changelog, review public content, privacy, licensing and attribution, prepare release notes, review the full Git history and run final regression.
-- 3.11.13 Public GitHub Publication — **PLANNED**. With final owner approval, make the existing repository public, tag the approved commit and publish a GitHub Release. Preserve main, origin and the complete Git history.
+- 3.11.12 Release Candidate & Final Review — **COMPLETE**. The owner accepted 0.2.0 and the source-only release scope. Installation and upgrade from 0.1.0 passed, as did all 2,017 offline tests. Release notes are ready.
+- 3.11.13 Public GitHub Publication — **NEXT**. With final owner approval, make the existing repository public, tag the approved commit and publish a GitHub Release. Preserve main, origin and the complete Git history.
 
 The first publication is source-only, with GitHub Download ZIP and `install.sh`. No PyPI upload, wheel or sdist distribution, AppImage, DEB or CI/CD is planned. Retain sdist owner metadata and the `nux.icons` setuptools warning for future packaging work. The isolated `Drum context changed` shutdown message remains for review.
 
 In Demo mode the owner verified automatic and manual backups, both confirmation settings, cancellation, comparison before and after Save, retention of unsaved edits after a backup failure and restoration of the example bank on restart.
 
+- R01 — **ACCEPTED** for the technical candidate. The current Demo bank is original. The owner chose to retain the earlier device records in the first three commits. Publishing that history requires separate authorization in 3.11.13.
 - SAVE-01 — **ACCEPTED**. The USB worker requires a verified full-bank backup for every changed plan.
 - SAVE-02 — **ACCEPTED**. Cancelling the dialog leaves the backup and submits nothing. A new preview supersedes the previous plan. The worker consumes a submitted plan even if revalidation fails.
 - R02 — **ACCEPTED** for active-slot Save with a verified backup bound to a single-use plan (SAVE-01 and SAVE-02).
 - R03 — **ACCEPTED** for read-only review and cross-transport blocking. Both links verified the original-bank match and retained hold using isolated synthetic operations. Interrupted physical writes, historical delivery and automatic device identity remain outside this evidence.
-- R04 — **OPEN**. [Physical Save coverage](presets.md#saving-the-active-slot) remains limited. Repeated writes per transport and Bluetooth slots 3–7 need separate authorization for hardware checks.
+- R04 — **LIMITED**. [Physical Save coverage](presets.md#saving-the-active-slot) remains limited. Repeated writes per transport and Bluetooth slots 3–7 need separate authorization for hardware checks.
 - R05 — **ACCEPTED** limitation. The owner removed broader compatibility checks from first-release criteria. Installation, local ZIP export and offline runtime were verified on Ubuntu 26.04.1 x86-64 with Python 3.14.4. Desktop acceptance used Plasma Wayland. Python 3.12.8 and 3.13.9 had only preflight, Mido and offscreen Qt checks. Clean VMs and GitHub ZIP extraction remain untested.
-- R06–R09 — **OPEN** for archive metadata, release policy, support and privacy guidance, and remaining roadmap references.
+- R06 — **DEFERRED**. Local sdist headers can include account metadata. Distribute only source via GitHub, never the local build artifacts.
+- R07 — **ACCEPTED**. Release from the approved main commit using the version tag and GitHub Release notes. Retain dependency ranges and a private validation manifest.
+- R08 — **ACCEPTED**. Both READMEs cover access, limited support, safe reporting and Save precautions. No dedicated private support channel is promised.
+- R09 — **RESOLVED**. The release sequence uses one repository. The completed Drum Machine keeps its historical number. Looper remains unassigned.
 
 ## Phase map
 
@@ -43,7 +47,7 @@ In Demo mode the owner verified automatic and manual backups, both confirmation 
 | 3.3 | Preset Management | Preset Manager and Save |
 | 3.4 | Tuner | Tuner evidence and limitations |
 | 3.5 | Drum Machine | **COMPLETE** · 3.5.0–3.5.7 results, closed in 3.5.8 |
-| 3.5 | Looper | **PLANNED** · independent research and UI |
+| Unassigned | Looper | **PLANNED** · independent research and UI |
 | 3.6 | Global Audio Settings | Future scope includes microphone, Bluetooth audio, USB Audio and routing |
 | 3.7 | IR Frequency Response | Determine the source of the response and how IR controls affect it |
 | 3.8 | Live Spectrum Analyzer | Assess an independent audio measurement path |
@@ -55,7 +59,7 @@ In Demo mode the owner verified automatic and manual backups, both confirmation 
 
 ## Phase 3.11 Release Preparation and GitHub Integration
 
-The remaining work is listed in 3.11.12–3.11.13 above. Keep the owner's daily workflow on the development checkout.
+Only publication remains in Phase 3.11. Broader hardware coverage and packaging improvements remain optional. Keep the owner’s daily workflow on the development checkout.
 
 - **KDE integration.** Developer and end-user launchers share a stable
   application ID and a Launch Demo Mode action. Small window icons use F1b.
@@ -64,7 +68,7 @@ The remaining work is listed in 3.11.12–3.11.13 above. Keep the owner's daily 
   mode on Plasma Wayland. A separate entry confirmed automatic icon refresh
   in the application menu, Kickoff and KRunner on installation, palette
   changes and removal. X11 remains unverified.
-- **Repository and distribution.** Before any upload, audit tracked files
+- **Repository and distribution.** Before publication, audit tracked files
   and Git history for private data. Check third-party provenance, licenses
   and redistribution rights. Keep private evidence outside the product. The initial private GitHub backup was verified by cloning.
   Review distribution separately before sharing with other users.

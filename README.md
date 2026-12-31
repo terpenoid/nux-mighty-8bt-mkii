@@ -57,12 +57,12 @@ sudo apt install python3-venv libasound2t64 build-essential pkg-config python3-d
 
 With a compatible RtMidi wheel you can skip the last four packages. See [system requirements and troubleshooting](docs/development.md#dependency-and-python-compatibility). Run `./install.sh --check` in the project folder for basic diagnostics.
 
-Choose Git or ZIP. Private repositories require access permission.
+Choose Git or ZIP.
 
-**Git** — Install Git if needed. Replace `REPOSITORY_URL` with the HTTPS URL from **Code** in the repository you have access to.
+**Git** — Install Git if needed.
 
 ```sh
-git clone REPOSITORY_URL nux-mighty-8bt-mkii
+git clone https://github.com/terpenoid/nux-mighty-8bt-mkii.git
 cd nux-mighty-8bt-mkii
 ./install.sh
 ./run.sh --demo
@@ -113,6 +113,8 @@ If the result is uncertain, stop and check the stored bank independently. **Neve
 
 - Only one Mighty 8BT MKII has been tested. Other models, firmware, platforms and Bluetooth setups may differ. Connections and technical support are not guaranteed.
 - [Physical Save coverage](docs/presets.md#saving-the-active-slot) is limited. Disconnect USB for Bluetooth Save. File import and restore preview stay local. There is no device restore, Save As, factory reset or custom IR upload.
+
+When reporting a problem publicly, include the app and Linux versions and steps to reproduce it in Demo if possible. Keep personal paths, device identifiers, raw logs, backups, recovery records and sensitive vulnerability details private.
 
 ## Documentation
 
