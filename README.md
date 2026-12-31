@@ -2,36 +2,56 @@
 
 [Українською](README.uk.md)
 
-An independent Linux editor and controller for the **NUX Mighty 8BT MKII**. This is a community project with no official NUX affiliation.
+An independent Linux editor and controller for the **NUX Mighty 8BT MKII**. This personal project has no official affiliation with NUX.
 
 ## Quick start
 
-On Linux, use Bash, Git, util-linux, Python 3.10+ with venv, ALSA and a graphical desktop. You need repository access while the project is private. On Ubuntu/Kubuntu with Python 3.14, prepare the build tools once if missing.
+The owner uses Ubuntu 26.04.1 x86-64, KDE Plasma on Wayland and Python 3.14.4. The package requires Python 3.10 or later. Installation and amplifier operation were tested on this setup. Other configurations may work. The Python minimum does not imply testing every version.
+
+Use a graphical Linux desktop, Bash, util-linux, Python with venv, the ALSA runtime and internet access for dependencies. Choose a permanent, writable folder on a filesystem that allows execution. On Ubuntu 26.04 with the default Python, install any missing prerequisites, including tools to build RtMidi from source.
 
 ```sh
-sudo apt install git python3-venv python3-dev build-essential pkg-config libasound2-dev
+sudo apt install python3-venv libasound2t64 build-essential pkg-config python3-dev libasound2-dev
 ```
 
+With a compatible RtMidi wheel you can skip the last four packages. See [system requirements and troubleshooting](docs/development.md#dependency-and-python-compatibility). Run `./install.sh --check` in the project folder for basic diagnostics.
+
+Choose one method below. Access to the current private repository requires permission.
+
+**Git** — Install Git if needed. Replace `REPOSITORY_URL` with the HTTPS URL from **Code** in the repository you have access to.
+
 ```sh
-git clone https://github.com/terpenoid/nux-mighty-8bt-mkii.git
+git clone REPOSITORY_URL nux-mighty-8bt-mkii
 cd nux-mighty-8bt-mkii
 ./install.sh
 ./run.sh --demo
 ```
 
-The installer downloads dependencies and creates a local environment. No activation is needed. Run `./install.sh --check` for basic diagnostics. See [installation notes](docs/development.md) for Qt libraries, Python selection and troubleshooting.
+**ZIP** — On GitHub choose **Code → Download ZIP**. Extract the archive to its permanent location and open a terminal in the folder containing `install.sh`. No Git installation is needed. Restore the script permissions and start Demo.
 
-Demo provides seven original example configurations for exploring the Mighty Controller interface. The in-memory bank is not a factory backup. Demo requires no device and generates or captures no audio.
+```sh
+chmod +x install.sh run.sh desktop.sh
+./install.sh
+./run.sh --demo
+```
 
-Close the editor, run `git pull --ff-only`, then rerun `./install.sh`. Updates retain one previous managed installation and restore the working copy on ordinary failure. Use `./install.sh --verbose` for details. Preview backups with `./install.sh --cleanup --dry-run` and confirm removal with `./install.sh --cleanup`. To uninstall, clean up backups and remove the local `.venv-app`. Settings and preset backups stay separate. See [recovery instructions](docs/development.md#updates-and-recovery) after an interruption.
-
-USB MIDI needs ALSA sequencer permissions.
+The installer creates `.venv-app`. No activation is needed. Demo has seven original examples in memory and requires no amplifier, Bluetooth or audio tools. It generates and captures no audio. Close Demo and run `./run.sh` for normal use. USB MIDI needs ALSA sequencer access.
 
 ## Optional desktop launcher
 
-After installation run `./desktop.sh --install` to register the F1b-C launcher. Repeat the command in the same mode to upgrade a previous registration. Find **Mighty Controller** in the application menu. Right-click it and choose **Launch Demo Mode** for offline use. Normal launch uses your connection preferences.
+Run `./desktop.sh --install` and look for **Mighty Controller** in the application menu. Right-click and select **Launch Demo Mode** for offline use. Normal launch uses your connection preferences. Keep the project at the registered path and any external drive mounted.
 
-KDE receives an icon refresh request when the registration changes. If the icon is still missing, run `./desktop.sh --refresh-icons` in Plasma. Use `./desktop.sh --status` to check the launcher and `./desktop.sh --remove` before moving or uninstalling the checkout. Developers can use `./desktop.sh --install --dev` with an editable environment. See [desktop integration](docs/development.md#desktop-integration) for switching modes and troubleshooting.
+Check `./desktop.sh --status`. If Plasma still shows an old or missing icon, run `./desktop.sh --refresh-icons`. See [desktop integration](docs/development.md#desktop-integration).
+
+## Update or uninstall
+
+Close the editor first.
+
+- **Git** — Run `git pull --ff-only`, then `./install.sh`. Check `./run.sh --demo`. Repeat `./desktop.sh --install` to update an existing launcher.
+- **ZIP** — Install and test the new ZIP in a separate folder. Keep the old copy until the new one works. Both use the same personal settings. Leave each `.venv-app` in place. If registered, run `./desktop.sh --remove` in the old folder and `./desktop.sh --install` in the new one.
+- **Remove** — Remove the launcher first with `./desktop.sh --remove` if registered. Follow the [uninstall steps](docs/development.md#uninstall) for retained installations, `.venv-app` and optional settings reset. Preserve profiles, preset backups and pending Save records.
+
+See [updates and recovery](docs/development.md#updates-and-recovery) after an interrupted installation.
 
 ## Playing and editing
 

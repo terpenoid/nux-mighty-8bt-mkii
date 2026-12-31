@@ -2,7 +2,7 @@
 
 ## Local installation
 
-Follow the [quick start](../README.md) from a writable checkout on a filesystem that permits execution. Use Bash, GNU coreutils and flock (util-linux). Keep the checkout at a fixed path. Close the application before updates. Run `./install.sh --help` for options or `./install.sh --check --python /usr/bin/python3` for a read-only check of Python, venv, bundled pip and ALSA. This does not contact PyPI, probe devices or verify the display server.
+Follow the [quick start](../README.md) from a writable Git checkout or extracted ZIP folder on a filesystem that permits execution. Use Bash, GNU coreutils and flock (util-linux). Keep the checkout at a fixed path. After extraction run `chmod +x install.sh run.sh desktop.sh` there. A filesystem mounted with `noexec` still prevents launch. Git is needed only for the clone workflow. Close the application before updates. Run `./install.sh --help` for options or `./install.sh --check --python /usr/bin/python3` for a read-only check of Python, venv, bundled pip and ALSA. This does not contact PyPI, probe devices or verify the display server.
 
 Use `./install.sh --python /path/to/python3` to select another available interpreter. Use a standard CPython with venv and ensurepip. On Ubuntu install python3-venv or its matching versioned package. The installer builds a fresh non-editable copy with the gui extra, checks imports, ALSA backend availability, package data, CLI help and dependencies. It never installs OS packages. Use `./run.sh --help`, `./run.sh --demo` or `.venv-app/bin/nux --help`. Normal launch with `./run.sh` uses the existing connection preferences.
 
@@ -18,15 +18,18 @@ Use `./install.sh --python /path/to/python3` to select another available interpr
 | Tests | test extra (pytest) plus gui for full coverage. |
 | Build | setuptools.build_meta with setuptools >=77.0.1 for SPDX license metadata and license files. pip handles isolated build dependencies. Source builds of RtMidi also need native tools. |
 
+On Ubuntu 24.04 and later the base packages include `python3`, `python3-venv` and `libasound2t64`. With a compatible RtMidi wheel the native build tools below are optional. The default Python 3.14 on Ubuntu 26.04 needs them for RtMidi 1.5.8. A successful `--check` does not guarantee wheel availability or a working Qt display.
+
 Demo needs no device, Bluetooth stack or audio tools. For a missing Qt library, check [Qt Linux dependencies](https://doc.qt.io/qt-6/linux-requirements.html). On Ubuntu a missing XCB cursor library can be installed with `sudo apt install libxcb-cursor0`. Check OpenGL, EGL and xkbcommon libraries too. An offscreen test does not verify a desktop session.
 
-The project declares Python >=3.10. This snapshot covers standard CPython on glibc Linux x86-64. Wheel availability and Python limits vary by dependency release.
+The primary setup is the owner's Ubuntu 26.04.1 x86-64 desktop with Plasma Wayland and CPython 3.14.4. The declared minimum of Python 3.10 describes package eligibility. The table separates dependency metadata from results on that host. Clean guest installations and other platforms remain unverified. Wheel availability and Python limits vary by dependency release.
 
 | Python | PyPI compatibility | Installation and offline runtime |
 |---|---|---|
 | <3.10 | Outside the project requirement | Unsupported |
-| 3.10–3.12 | RtMidi 1.5.8 wheels, compatible Qt wheels | Unverified |
-| 3.13 | RtMidi source, compatible Qt wheels | Unverified |
+| 3.10–3.11 | RtMidi 1.5.8 wheels, compatible Qt wheels | Unverified |
+| 3.12 | RtMidi 1.5.8 wheel, compatible Qt wheels | 3.12.8 preflight, Mido and offscreen Qt widget only |
+| 3.13 | RtMidi source, compatible Qt wheels | 3.13.9 preflight, Mido and offscreen Qt widget only |
 | 3.14 | RtMidi source, Qt 6.12.1 supports this Python, 6.10.0 excludes it | Tested on Ubuntu 26.04 x86-64 with Python 3.14.4 |
 | 3.15 | Qt 6.12.1 metadata allows it, RtMidi source build unverified | Unverified |
 | Later | Recheck all dependencies | Unverified |
@@ -40,11 +43,14 @@ The project declares Python >=3.10. This snapshot covers standard CPython on gli
 
 ### Updates and recovery
 
-Close the editor. Run `git pull --ff-only` and then `./install.sh`. Each run rebuilds the application at its final path even when the version stays the same. Use `./install.sh --verbose` for pip details or combine it with `--check` and `--python PATH`. No persistent installer log is required.
+Close the editor and back up personal settings before switching versions. Keep personal files outside the project folder.
+
+- **Git** — Run `git pull --ff-only` and then `./install.sh`. Check `./run.sh --demo` and repeat `./desktop.sh --install` if registered. Installer recovery restores the environment only. The Git checkout stays at the new revision.
+- **ZIP** — Extract into a separate permanent folder to avoid stale files. Restore script permissions, install there and test Demo. Both copies use the same external settings and profiles. Keep the old folder intact until the update works. The launcher uses an absolute path. If registered, close both copies, run `./desktop.sh --remove` in the old folder, then `./desktop.sh --install` and `./desktop.sh --status` in the new folder. Never transfer `.venv-app` between folders.
+
+Each run of `./install.sh` rebuilds the application at its final path even when the version stays the same. Use `./install.sh --verbose` for pip details or combine it with `--check` and `--python PATH`. No persistent installer log is required.
 
 A first install needs one environment. A successful update retains the previous working environment in a printed `.venv-app-save.*/previous` directory. Allow temporary space for three environments plus build files during updates. The installer holds a checkout lock and removes older verified backups only after the new installation passes its checks. Keep personal files outside these environments.
-
-Preview eligible backups and empty transaction markers with `./install.sh --cleanup --dry-run`. Use `./install.sh --cleanup` and type `yes` to remove the listed items offline. Any other answer cancels. This leaves the current environment alone. Unmarked legacy directories, links, copies from other checkouts and environments whose file inventory changed need manual review. To uninstall, clean up backups and remove only the local `.venv-app` you recognize. This preserves the developer environment, settings and preset backups.
 
 An ordinary error, Ctrl+C or SIGTERM during installation normally restores the old environment and discards the incomplete attempt. Check the reported stage and recovery message before retrying. A power loss or forced kill may leave an interrupted transaction. Recovery is not crash-proof.
 
@@ -52,6 +58,16 @@ An ordinary error, Ctrl+C or SIGTERM during installation normally restores the o
 2. If the active environment is incomplete, move it aside to a new unused path. Verify the saved environment's `.mighty-controller` names this exact checkout and check its `pyvenv.cfg` and launchers.
 3. Only if the original `.venv-app` path is free, move the verified `previous` directory back to that exact path. Never run a moved environment elsewhere. Use this same procedure for an intentional rollback.
 4. Move the interrupted save directory outside the checkout for inspection. If no installation existed before, retry a fresh install. Otherwise check `./run.sh --help` and `./run.sh --demo`. When ownership or completeness is unclear, preserve all copies for manual review.
+
+## Uninstall
+
+Close the editor and wait for any installation to finish. If installation was interrupted, follow [updates and recovery](#updates-and-recovery) first.
+
+1. **Launcher only.** If registered, run `./desktop.sh --status`, optionally preview with `./desktop.sh --remove --dry-run`, then run `./desktop.sh --remove` from the registered folder. This removes the owned menu entry and icon. Do this before deleting or moving that folder.
+2. **Application.** Preview eligible previous installations and empty transaction markers with `./install.sh --cleanup --dry-run`. Run `./install.sh --cleanup` and type `yes` only after reviewing the list. This leaves the active environment alone. Inspect unrecognized or modified `.venv-app-save.*` directories separately. Remove only the local `.venv-app` you recognize. Leave the developer `.venv` alone. Before discarding the project folder, check for personal files, hidden files, exports, logs and custom backup locations inside it.
+3. **Optional preferences reset.** External data survives removal of the project folder. With the app closed, back up the [local state](presets.md#local-state). To reset connection, backup and window preferences, move aside only the QSettings file `$XDG_CONFIG_HOME/NUX Controller/Mighty 8BT MKII.conf` (configuration defaults to `~/.config`). Keep the separate `nux-controller/{real,demo}/<profile_id>.json` files there unless you explicitly choose to reset a backed-up profile. They hold persistent Parameter Memory, User Defaults and AMP/IR pairs. The Demo bank itself resets on restart.
+
+Keep preset backups under `Mighty Controller/preset-backups/{real,demo}` in the Qt data directory (usually `~/.local/share`), manual and custom backups, hidden `.save-*.live` files and private `save-review-*.json` archives. Preserve `~/.local/state/nux-controller/`, including `bluetooth-save.pending`, `bluetooth-save.hold` and `bluetooth-save.generation`. Never delete reservations to clear a Save hold. Defer settings resets during an unresolved Save and keep the original paths accessible for [review](presets.md#interrupted-bluetooth-save).
 
 ## Developer installation
 

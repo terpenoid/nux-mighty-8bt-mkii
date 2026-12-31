@@ -15,7 +15,9 @@ def main(argv=None):
     try:
         from .desktop import launch
     except ImportError as exc:
-        print(f"Qt Widgets unavailable ({exc}). Install: python -m pip install -e '.[gui]'", file=sys.stderr)
+        print(f"Could not load the GUI ({exc}). Run ./install.sh from the project directory "
+              "for the desktop editor. For Qt libraries or the optional gui extra, "
+              "see docs/development.md. CLI-only installations can use nux.", file=sys.stderr)
         return 1
     try:
         with ExitStack() as stack:

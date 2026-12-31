@@ -2,7 +2,9 @@
 
 Phase 3.11 remains **IN PROGRESS**.
 
-The first public release is under a feature freeze. Focus on safety, compatibility, documentation, packaging and acceptance. New features remain in the backlog. `v0.2.0` is the provisional release candidate. The package version remains `0.1.0`.
+Mighty Controller is a personal project. Practical features, safe operation and preserving user data on the owner's tested setup come first. The owner plans to share the source publicly without guaranteeing support across other environments.
+
+The first public release is under a feature freeze. New features remain in the backlog. `v0.2.0` is the provisional release candidate. The package version remains `0.1.0`.
 
 - 3.11.1 Project Audit & Product Separation — **COMPLETE**
 - 3.11.2 Local Archival & Recovery Verification — **COMPLETE**
@@ -14,16 +16,14 @@ The first public release is under a feature freeze. Focus on safety, compatibili
 - 3.11.7 Protected Save Hardening — **COMPLETE**. All 1,954 offline tests passed.
 - 3.11.8 Bluetooth Save Recovery & Cross-Transport Protection — **COMPLETE**
 - 3.11.9 Physical Device Acceptance — **COMPLETE**. One amplifier passed bank and LIVE checks, read-only recovery review, representative controls, Protected Save on both transports, cross-transport verification and final bank retention after power cycling.
-- 3.11.10 Clean Linux Installation & Compatibility — **PLANNED / NEXT**
-- 3.11.11 Public Documentation, Screenshots & Support — **PLANNED**
-- 3.11.12 Release Candidate & Packaging — **PLANNED**
-- 3.11.13 Final Acceptance & Public Release — **PLANNED**
+- 3.11.10 Linux Installation Review & Polish — **COMPLETE**. All 2,017 offline tests passed.
+  - 3.11.10.1 Environment Audit & Clean Installation Planning — **COMPLETE**
+  - 3.11.10.2 Installation Polish & Scope Consolidation — **COMPLETE**. The owner narrowed acceptance to the tested setup, installation guidance and diagnostics.
+- 3.11.11 Public Documentation, Screenshots & Support — **NEXT / PLANNED**. Present implemented features, screenshots, known limitations and support scope in the public README.
+- 3.11.12 Release Candidate & Packaging — **PLANNED**. Decide the version and dependency policy, update the changelog and check the candidate, license, attribution and privacy of the files selected for publication.
+- 3.11.13 Final Acceptance & Public Release — **PLANNED**. After owner approval, publish the reviewed candidate in a separate public repository. Keep the development repository private.
 
-Before release, validate a clean Ubuntu/Kubuntu installation, test additional
-Python versions in practice, define the release dependency policy and
-normalize sdist owner metadata. Review the setuptools package discovery warning
-for `nux.icons` and investigate the isolated `Drum context changed` message
-during GUI shutdown.
+For source distributions, normalize owner metadata. Retain the `nux.icons` setuptools warning and the isolated `Drum context changed` shutdown message for review.
 
 In Demo mode the owner verified automatic and manual backups, both confirmation settings, cancellation, comparison before and after Save, retention of unsaved edits after a backup failure and restoration of the example bank on restart.
 
@@ -32,7 +32,7 @@ In Demo mode the owner verified automatic and manual backups, both confirmation 
 - R02 — **ACCEPTED** for active-slot Save with a verified backup bound to a single-use plan (SAVE-01 and SAVE-02).
 - R03 — **ACCEPTED** for read-only review and cross-transport blocking. Both links verified the original-bank match and retained hold using isolated synthetic operations. Interrupted physical writes, historical delivery and automatic device identity remain outside this evidence.
 - R04 — **OPEN**. [Physical Save coverage](presets.md#saving-the-active-slot) remains limited. Repeated writes per transport and Bluetooth slots 3–7 need separate authorization for hardware checks.
-- R05 — **OPEN** for clean installation and interpreter compatibility in 3.11.10.
+- R05 — **ACCEPTED** limitation. The owner removed broader compatibility checks from first-release criteria. Installation, local ZIP export and offline runtime were verified on Ubuntu 26.04.1 x86-64 with Python 3.14.4. Desktop acceptance used Plasma Wayland. Python 3.12.8 and 3.13.9 had only preflight, Mido and offscreen Qt checks. Clean VMs and GitHub ZIP extraction remain untested.
 - R06–R09 — **OPEN** for archive metadata, release policy, support and privacy guidance, and remaining roadmap references.
 
 ## Phase map
@@ -55,26 +55,15 @@ In Demo mode the owner verified automatic and manual backups, both confirmation 
 
 ## Phase 3.11 Release Preparation and GitHub Integration
 
-**IN PROGRESS** · Next priority after Phase 3.10. Prepare a stable release
-that other users can install while keeping the owner's daily workflow
-on the latest development checkout.
+The remaining work is listed in 3.11.11–3.11.13 above. Keep the owner's daily workflow on the development checkout.
 
-- **Code and documentation.** Audit the architecture, production code,
-  dependencies and documentation. Update the README and
-  changelog. Review versioning and release scope.
-- **Installation and packaging.** Check standard Python packaging, build
-  a wheel and test a clean install. Launch outside the checkout without
-  local research files, captures or settings. Document how another user
-  can install and start the application.
 - **KDE integration.** Developer and end-user launchers share a stable
   application ID and a Launch Demo Mode action. Small window icons use F1b.
   Larger sizes and the desktop entry use F1b-C by default. The owner verified
   window icons, Alt+Tab, the taskbar, pinning and the Demo action in developer
   mode on Plasma Wayland. A separate entry confirmed automatic icon refresh
   in the application menu, Kickoff and KRunner on installation, palette
-  changes and removal. Verify X11 compatibility separately.
-- **Portable packages.** Evaluate an optional AppImage generation tool. Regular AppImage
-  builds and `.deb` packaging are lower priorities.
+  changes and removal. X11 remains unverified.
 - **Repository and distribution.** Before any upload, audit tracked files
   and Git history for private data. Check third-party provenance, licenses
   and redistribution rights. Keep private evidence outside the product. The initial private GitHub backup was verified by cloning.
@@ -249,7 +238,13 @@ These options have no assigned phase or approved architecture.
 - A possible Android client.
 - A reference database for effects, amplifiers and cabinets.
 
+## Optional compatibility backlog
+
+Future work may include clean Ubuntu 24.04 and Kubuntu 26.04 installations, additional Python versions, Linux distributions and CPU architectures, other desktop environments and X11, low-resolution layouts, HiDPI and fractional scaling. AppImage tooling, regular AppImage builds, `.deb` packaging and the macOS and Windows work below remain optional. None is required for the first publication.
+
 ## Engineering backlog
+
+**Explicit Save plan revocation on cancellation** (low priority). GUI Cancel submits nothing. The worker retains the issued plan until the next preview replaces it. Consider revoking the cancelled plan explicitly while preserving the verified backup.
 
 After release, separate desktop window coordination from presentation, split Session scheduling from command handlers, isolate Bluetooth IPC from transactions, clarify GUI policy and preset coordination and strengthen catalog schema typing. Preserve serialization and lifecycle tests throughout.
 Include accessibility, keyboard navigation and mixed-DPI in desktop review. Track Bluetooth connection reliability separately from physical verification of the accepted Save recovery workflow.

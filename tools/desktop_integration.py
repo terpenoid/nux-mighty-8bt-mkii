@@ -114,8 +114,17 @@ def ready(mode, *, probe=True):
     env = ROOT / (".venv" if mode == "dev" else ".venv-app")
     gui = env / "bin/nux-gui"
     python = env / "bin/python"
-    if mode == "user" and read(env / ".mighty-controller") != os.fsencode(ROOT) + b"\n":
-        return False
+    if mode == "user":
+        script = launcher(ROOT, mode)
+        if not script.is_file():
+            raise ValueError("Missing run.sh. Restore it from the project source.")
+        if not os.access(script, os.X_OK):
+            raise ValueError("run.sh is not executable. Run chmod +x run.sh in the project directory "
+                             "and check that the filesystem allows execution.")
+        if not os.path.lexists(env):
+            raise ValueError("Missing .venv-app. Run ./install.sh first.")
+        if read(env / ".mighty-controller") != os.fsencode(ROOT) + b"\n":
+            return False
     if env.is_symlink() or (env / "bin").is_symlink() or gui.is_symlink():
         return False
     for path in (python, gui, launcher(ROOT, mode)):
@@ -256,7 +265,7 @@ def main():
         print(f"Register {mode} ({palette}): {launcher(ROOT, mode)}")
         if not ready(mode, probe=not args.dry_run):
             raise ValueError("Check the editable .venv for this checkout." if args.dev
-                             else "Missing or stale application. Run ./install.sh first.")
+                             else "Incomplete or stale .venv-app. See Updates and recovery in docs/development.md.")
         new_entry = entry(ROOT, mode, palette)
         new_icon = asset(palette).read_bytes()
     if args.dry_run:

@@ -3,8 +3,27 @@ from pathlib import Path
 import os
 import shutil
 import subprocess
+import sys
 
 import pytest
+
+
+def test_cli_without_qt(tmp_path):
+    code = """
+import sys
+sys.modules['PySide6'] = None
+from nux import cli, gui_entry
+assert gui_entry.main(['--demo']) == 1
+cli.main(['model', 'list', 'amp'])
+"""
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run([sys.executable, "-B", "-c", code], cwd=tmp_path,
+                            env={**os.environ, "HOME": str(tmp_path), "PYTHONPATH": str(root / "src")},
+                            check=True, capture_output=True, text=True)
+    assert "PySide6" in result.stderr and "./install.sh" in result.stderr
+    assert "docs/development.md" in result.stderr and "pip install -e" not in result.stderr
+    assert "Hiwire" in result.stdout
+    assert not list(tmp_path.iterdir())
 
 
 @pytest.fixture

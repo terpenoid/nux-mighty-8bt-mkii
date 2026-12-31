@@ -44,10 +44,29 @@ def test_paths_and_missing_install(tool, monkeypatch):
     assert entry == Path.home() / ".local/share/applications" / (identity.APP_ID + ".desktop")
     assert icon.name == identity.APP_ID + ".svg"
     assert call(tool, monkeypatch, "--status") == 0
-    for extra in ([], ["--dev"]):
-        with pytest.raises(ValueError, match="install.sh|editable"):
+    shutil.copy(ROOT / "run.sh", tool.ROOT)
+    for extra, message in [([], r"Missing \.venv-app.*install\.sh"), (["--dev"], "editable")]:
+        with pytest.raises(ValueError, match=message):
             call(tool, monkeypatch, "--install", *extra)
     assert not entry.parent.exists() and not icon.parent.exists()
+
+
+@pytest.mark.parametrize("problem, message", [
+    ("missing", r"Missing run\.sh"),
+    ("permissions", r"chmod \+x run\.sh"),
+    ("incomplete", r"Incomplete or stale \.venv-app"),
+])
+def test_user_launcher_diagnostics(tool, monkeypatch, problem, message):
+    script = tool.ROOT / "run.sh"
+    if problem != "missing":
+        script.write_text("#!/bin/bash\n")
+        script.chmod(0o644 if problem == "permissions" else 0o755)
+    (tool.ROOT / ".venv-app").mkdir()
+    before = {p: p.stat().st_mode for p in tool.ROOT.rglob("*")}
+    with pytest.raises(ValueError, match=message):
+        call(tool, monkeypatch, "--install")
+    assert before == {p: p.stat().st_mode for p in tool.ROOT.rglob("*")}
+    assert not any(path.exists() for path in tool.paths())
 
 
 @pytest.mark.parametrize("dev", [True, False])
