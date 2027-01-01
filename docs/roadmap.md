@@ -1,10 +1,10 @@
 # Roadmap
 
-Phase 3.11 remains **IN PROGRESS**.
+Phase 3.11 is **COMPLETE**.
 
-Mighty Controller is a personal project. Practical features, safe operation and preserving user data on the owner's tested setup come first. The owner plans to share the source publicly without guaranteeing support across other environments.
+Mighty Controller is a personal project. Practical features, safe operation and preserving user data on the owner's tested setup come first. The owner shares the source publicly without guaranteeing support across other environments.
 
-The release feature freeze remains active. The owner authorized the first source-only release of Mighty Controller 0.2.0 from the existing repository.
+The first release feature freeze has ended. The owner will choose the next development direction separately.
 
 - 3.11.1 Project Audit & Product Separation — **COMPLETE**
 - 3.11.2 Local Archival & Recovery Verification — **COMPLETE**
@@ -21,9 +21,9 @@ The release feature freeze remains active. The owner authorized the first source
   - 3.11.10.2 Installation Polish & Scope Consolidation — **COMPLETE**. The owner narrowed acceptance to the tested setup, installation guidance and diagnostics.
 - 3.11.11 Public Presentation and Documentation — **COMPLETE**. Both READMEs cover the editor, Demo, setup, limitations and preset safety. The screenshots show the production interface with Demo data and synthetic inputs for Audio and Combo Tuner.
 - 3.11.12 Release Candidate & Final Review — **COMPLETE**. The owner accepted 0.2.0 and the source-only release scope. Installation and upgrade from 0.1.0 passed, as did all 2,017 offline tests. Release notes are ready.
-- 3.11.13 Public GitHub Publication — **IN PROGRESS**. The owner authorized public access to the existing history, the annotated tag `v0.2.0` and a GitHub Release.
+- 3.11.13 Public GitHub Publication — **COMPLETE**. On 2027-01-01, [Mighty Controller v0.2.0](https://github.com/terpenoid/nux-mighty-8bt-mkii/releases/tag/v0.2.0) became the first public release. The annotated tag points to the release commit in the [existing repository](https://github.com/terpenoid/nux-mighty-8bt-mkii).
 
-The first publication is source-only, with GitHub Download ZIP and `install.sh`. No PyPI upload, wheel or sdist distribution, AppImage, DEB or CI/CD is planned. Retain sdist owner metadata and the `nux.icons` setuptools warning for future packaging work. The isolated `Drum context changed` shutdown message remains for review.
+The first release distributes source through GitHub archives with `install.sh`. No local build artifacts were published. Local sdist owner metadata and the `nux.icons` setuptools warning remain future packaging work. The isolated `Drum context changed` shutdown message remains for review.
 
 In Demo mode the owner verified automatic and manual backups, both confirmation settings, cancellation, comparison before and after Save, retention of unsaved edits after a backup failure and restoration of the example bank on restart.
 
@@ -33,7 +33,7 @@ In Demo mode the owner verified automatic and manual backups, both confirmation 
 - R02 — **ACCEPTED** for active-slot Save with a verified backup bound to a single-use plan (SAVE-01 and SAVE-02).
 - R03 — **ACCEPTED** for read-only review and cross-transport blocking. Both links verified the original-bank match and retained hold using isolated synthetic operations. Interrupted physical writes, historical delivery and automatic device identity remain outside this evidence.
 - R04 — **LIMITED**. [Physical Save coverage](presets.md#saving-the-active-slot) remains limited. Repeated writes per transport and Bluetooth slots 3–7 need separate authorization for hardware checks.
-- R05 — **ACCEPTED** limitation. The owner removed broader compatibility checks from first-release criteria. Installation, local ZIP export and offline runtime were verified on Ubuntu 26.04.1 x86-64 with Python 3.14.4. Desktop acceptance used Plasma Wayland. Python 3.12.8 and 3.13.9 had only preflight, Mido and offscreen Qt checks. Clean VMs and GitHub ZIP extraction remain untested.
+- R05 — **ACCEPTED** limitation. The owner removed broader compatibility checks from first-release criteria. Installation, local ZIP export and offline runtime were verified on Ubuntu 26.04.1 x86-64 with Python 3.14.4. Desktop acceptance used Plasma Wayland. Python 3.12.8 and 3.13.9 had only preflight, Mido and offscreen Qt checks. Installation from the public release ZIP passed on the tested host. Clean VMs remain untested.
 - R06 — **DEFERRED**. Local sdist headers can include account metadata. Distribute only source via GitHub, never the local build artifacts.
 - R07 — **ACCEPTED**. Release from the approved main commit using the version tag and GitHub Release notes. Retain dependency ranges and a private validation manifest.
 - R08 — **ACCEPTED**. Both READMEs cover access, limited support, safe reporting and Save precautions. No dedicated private support channel is promised.
@@ -53,13 +53,13 @@ In Demo mode the owner verified automatic and manual backups, both confirmation 
 | 3.8 | Live Spectrum Analyzer | Assess an independent audio measurement path |
 | 3.9 | UX & Visual Polish | **COMPLETE** · Closure and desktop backlog |
 | 3.10 | Bluetooth Discovery & Transport Research | **COMPLETE** · Linux MIDI acceptance · Linux discovery evidence |
-| 3.11 | Release Preparation & GitHub Integration | **IN PROGRESS** · Next priority |
+| 3.11 | Release Preparation & GitHub Integration | **COMPLETE** · v0.2.0 |
 | 4.0 | Performance Mode | Future direction |
 | 5.0 | Hardware Foot Controller | Future direction |
 
 ## Phase 3.11 Release Preparation and GitHub Integration
 
-Only publication remains in Phase 3.11. Broader hardware coverage and packaging improvements remain optional. Keep the owner’s daily workflow on the development checkout.
+The documented limits on physical Save coverage, recovery and platform compatibility still apply. Broader hardware coverage and packaging improvements remain optional.
 
 - **KDE integration.** Developer and end-user launchers share a stable
   application ID and a Launch Demo Mode action. Small window icons use F1b.
@@ -68,15 +68,9 @@ Only publication remains in Phase 3.11. Broader hardware coverage and packaging 
   mode on Plasma Wayland. A separate entry confirmed automatic icon refresh
   in the application menu, Kickoff and KRunner on installation, palette
   changes and removal. X11 remains unverified.
-- **Repository and distribution.** Before publication, audit tracked files
-  and Git history for private data. Check third-party provenance, licenses
-  and redistribution rights. Keep private evidence outside the product. The initial private GitHub backup was verified by cloning.
-  Review distribution separately before sharing with other users.
+- **Repository and distribution.** The owner approved publication after review of the tracked files, Git history and attribution. An anonymous clone passed Git integrity checks. Both the main ZIP at publication and the tagged ZIP and TAR.GZ matched the release revision. Installation from the tagged ZIP passed with cached dependencies, including CLI listings and an offscreen Demo session.
 
-Repository creation, private or public visibility, licensing decisions,
-pushing to a remote and creating a release tag each require separate
-owner approval during Phase 3.11. The future feature directions
-have no assigned phase numbers or agreed order.
+Future feature directions have no agreed implementation order.
 
 ## Looper
 
