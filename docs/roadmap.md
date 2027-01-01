@@ -4,7 +4,7 @@ Phase 3.11 remains **IN PROGRESS**.
 
 Mighty Controller is a personal project. Practical features, safe operation and preserving user data on the owner's tested setup come first. The owner plans to share the source publicly without guaranteeing support across other environments.
 
-The first public release is under a feature freeze. New features remain in the backlog. The owner selected package version `0.2.0` and the future tag `v0.2.0`. The repository remains private pending approval.
+The release feature freeze remains active. The owner authorized the first source-only release of Mighty Controller 0.2.0 from the existing repository.
 
 - 3.11.1 Project Audit & Product Separation — **COMPLETE**
 - 3.11.2 Local Archival & Recovery Verification — **COMPLETE**
@@ -21,13 +21,13 @@ The first public release is under a feature freeze. New features remain in the b
   - 3.11.10.2 Installation Polish & Scope Consolidation — **COMPLETE**. The owner narrowed acceptance to the tested setup, installation guidance and diagnostics.
 - 3.11.11 Public Presentation and Documentation — **COMPLETE**. Both READMEs cover the editor, Demo, setup, limitations and preset safety. The screenshots show the production interface with Demo data and synthetic inputs for Audio and Combo Tuner.
 - 3.11.12 Release Candidate & Final Review — **COMPLETE**. The owner accepted 0.2.0 and the source-only release scope. Installation and upgrade from 0.1.0 passed, as did all 2,017 offline tests. Release notes are ready.
-- 3.11.13 Public GitHub Publication — **NEXT**. With final owner approval, make the existing repository public, tag the approved commit and publish a GitHub Release. Preserve main, origin and the complete Git history.
+- 3.11.13 Public GitHub Publication — **IN PROGRESS**. The owner authorized public access to the existing history, the annotated tag `v0.2.0` and a GitHub Release.
 
 The first publication is source-only, with GitHub Download ZIP and `install.sh`. No PyPI upload, wheel or sdist distribution, AppImage, DEB or CI/CD is planned. Retain sdist owner metadata and the `nux.icons` setuptools warning for future packaging work. The isolated `Drum context changed` shutdown message remains for review.
 
 In Demo mode the owner verified automatic and manual backups, both confirmation settings, cancellation, comparison before and after Save, retention of unsaved edits after a backup failure and restoration of the example bank on restart.
 
-- R01 — **ACCEPTED** for the technical candidate. The current Demo bank is original. The owner chose to retain the earlier device records in the first three commits. Publishing that history requires separate authorization in 3.11.13.
+- R01 — **ACCEPTED**. The owner reviewed the earlier Demo bank and authorized publication of the full history. The current Demo bank is original.
 - SAVE-01 — **ACCEPTED**. The USB worker requires a verified full-bank backup for every changed plan.
 - SAVE-02 — **ACCEPTED**. Cancelling the dialog leaves the backup and submits nothing. A new preview supersedes the previous plan. The worker consumes a submitted plan even if revalidation fails.
 - R02 — **ACCEPTED** for active-slot Save with a verified backup bound to a single-use plan (SAVE-01 and SAVE-02).

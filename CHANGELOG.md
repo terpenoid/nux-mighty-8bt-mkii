@@ -1,6 +1,6 @@
 # Changes
 
-## 0.2.0 (Unreleased)
+## 0.2.0 (2027-01-01)
 
 This first public release brings together the Linux desktop editor and tools developed and tested during private use.
 
